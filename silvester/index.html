@@ -62,7 +62,7 @@ label{flex:1;display:flex;align-items:center;gap:12px;padding:9px 0 6px;cursor:p
 .mu:focus-visible{outline:2px solid #fff3c4;outline-offset:3px}@media(prefers-reduced-motion:reduce){.mu.an i{animation:none;transform:scaleY(.8)}}
 </style></head><body><canvas aria-hidden="true"></canvas>
 <header><p class="date">31. Dezember 2026<span>Los geht es nach dem Silvestergottesdienst</span></p><h1>Silvester</h1>
-<div class="crew"><div style="--n:0"><i></i><span><img alt="" width="440" height="440" src="img/anni.webp"></span><u></u><b>Anni</b></div><div style="--n:1"><i></i><span><img alt="" width="440" height="440" src="img/chris.webp"></span><u></u><b>Chris</b></div><div style="--n:2"><i></i><span><img alt="" width="440" height="440" src="img/tina.webp"></span><u></u><b>Tina</b></div><div style="--n:3"><i></i><span><img alt="" width="440" height="440" src="img/jani.webp"></span><u></u><b>Jani</b></div><div style="--n:4"><i></i><span><img alt="" width="440" height="440" src="img/heloisa2.webp"></span><u></u><b>Heloísa</b></div><div style="--n:5"><i></i><span><img alt="" width="440" height="440" src="img/jens.webp"></span><u></u><b>Jens</b></div></div>
+<div class="crew"><div style="--n:0" data-ton="anni"><i></i><span><img alt="" width="440" height="440" src="img/anni.webp"></span><u></u><b>Anni</b></div><div style="--n:1" data-ton="chris"><i></i><span><img alt="" width="440" height="440" src="img/chris.webp"></span><u></u><b>Chris</b></div><div style="--n:2" data-ton="tina"><i></i><span><img alt="" width="440" height="440" src="img/tina.webp"></span><u></u><b>Tina</b></div><div style="--n:3" data-ton="jani"><i></i><span><img alt="" width="440" height="440" src="img/jani.webp"></span><u></u><b>Jani</b></div><div style="--n:4" data-ton="heloisa"><i></i><span><img alt="" width="440" height="440" src="img/heloisa2.webp"></span><u></u><b>Heloísa</b></div><div style="--n:5" data-ton="jens"><i></i><span><img alt="" width="440" height="440" src="img/jens.webp"></span><u></u><b>Jens</b></div></div>
 <div class="cd" role="timer" aria-label="Countdown bis Mitternacht"><div><b>0</b><small>Tage</small></div><div><b>00</b><small>Stunden</small></div><div><b>00</b><small>Minuten</small></div><div><b>00</b><small>Sekunden</small></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="bust" clipPathUnits="objectBoundingBox"><path d="M0 0H1V.57H.93A.43 .43 0 0 1 .07 .57H0Z"/></clipPath></svg>
 <svg class="art" viewBox="0 0 1200 660" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Champagnerpyramide vor Art-déco-Skyline">
@@ -138,7 +138,7 @@ if(base===null)base=deg;base+=(deg-base)*.012;const d=deg-base;if(Math.abs(d)>5)
 addEventListener('devicemotion',move);
 // iPhone gibt den Sensor nur nach einem Tippen und einer Rückfrage frei
 if(ask&&ios)hd.addEventListener('click',()=>DeviceMotionEvent.requestPermission().catch(()=>{}),{once:true})}
-// Ton: Musik im Hintergrund, Feuerwerkssalve am Beginn, ein Knall bei jedem Tippen.
+// Ton: Musik im Hintergrund, Feuerwerkssalve am Beginn, ein Knall bei jedem Tippen, auf jedem Gesicht die eigene Stimme.
 // Browser geben Ton erst nach dem ersten Tippen frei, dann beginnt beides sofort.
 {const mu=document.querySelector('.mu'),au=new Audio('jazz.mp3'),km='silvester26musik',AC=window.AudioContext||window.webkitAudioContext,cx=AC&&new AC();au.loop=true;au.volume=.55;au.preload='auto';
 let an=true,gespielt=false,salve=false,kb=null,zul=-1;try{an=localStorage.getItem(km)!=='aus'}catch{}
@@ -147,12 +147,15 @@ const ton=(ab,dauer,laut)=>{const s=cx.createBufferSource(),g=cx.createGain(),t=
 const beginn=()=>{if(salve||!an||!kb||cx.state!=='running'||document.hidden)return;salve=true;ton(15.7,3.8,.5);if(!calm.matches)for(const [ms,x,y] of [[0,.25,.2],[110,.75,.28],[500,.5,.14],[900,.35,.36],[950,.8,.12]])setTimeout(()=>boom(x*W,y*H,60),ms)};
 const knall=()=>{if(!an||!salve||!kb||cx.state!=='running')return;let i;do i=Math.floor(Math.random()*KN.length);while(i===zul);zul=i;ton(KN[i],2.1,.45)};
 const los=()=>{au.play().catch(()=>{});cx?.resume().then(beginn).catch(()=>{})};
-if(cx){cx.addEventListener('statechange',beginn);fetch('knall.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((j,n)=>cx.decodeAudioData(b,j,n))).then(b=>{kb=b;beginn()}).catch(()=>{})}
+const lade=u=>fetch(u).then(r=>r.arrayBuffer()).then(b=>new Promise((j,n)=>cx.decodeAudioData(b,j,n)));
+for(const d of document.querySelectorAll('.crew>[data-ton]')){let puf=null,quelle=null;if(cx)lade('ton/'+d.dataset.ton+'.mp3').then(b=>puf=b).catch(()=>{});
+d.addEventListener('click',()=>{if(!an||!puf)return;cx.resume().then(()=>{try{quelle?.stop()}catch{}const g=cx.createGain();g.gain.value=.9;quelle=cx.createBufferSource();quelle.buffer=puf;quelle.connect(g).connect(cx.destination);quelle.start()}).catch(()=>{})})}
+if(cx){cx.addEventListener('statechange',beginn);lade('knall.mp3').then(b=>{kb=b;beginn()}).catch(()=>{})}
 au.addEventListener('play',zeig);au.addEventListener('pause',zeig);au.addEventListener('playing',()=>gespielt=true);
 mu.addEventListener('click',()=>{an=au.paused;try{localStorage.setItem(km,an?'an':'aus')}catch{}if(an)los();else{au.pause();cx?.suspend()}});
 const frei=e=>{if(an&&!e.target.closest?.('.mu')&&(au.paused||cx&&cx.state!=='running'))los()};
 for(const t of ['click','touchend','keydown'])addEventListener(t,frei,{passive:true});
-addEventListener('pointerup',e=>{if(!e.target.closest?.('.mu'))knall()});
+addEventListener('pointerup',e=>{if(!e.target.closest?.('.mu,.crew>div'))knall()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){au.pause();cx?.suspend()}else if(an&&gespielt)los()});
 if(an)los()}
 // Goldstaub, Konfetti und Feuerwerk
