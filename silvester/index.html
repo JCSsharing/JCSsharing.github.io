@@ -56,6 +56,10 @@ label{flex:1;display:flex;align-items:center;gap:12px;padding:9px 0 6px;cursor:p
 .end{text-align:center;font:400 clamp(30px,5vw,54px)/1.15 Limelight,serif;color:var(--gold);padding:clamp(50px,7vw,90px) 0 30px;text-wrap:balance}
 @media(max-width:560px){.who span{display:block}.who em{display:none}.who{font-size:20px}.night{gap:14px;padding:30px 24px;flex-direction:column;text-align:center}.night h2{text-wrap:balance}}
 @media(min-width:960px){.g{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mu{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:9;display:flex;align-items:center;gap:3px;height:46px;padding:0 16px;background:#0b0a08e6;border:1px solid var(--gold);color:var(--gold);font:400 17px/1 Josefin,sans-serif;cursor:pointer}
+.mu i{width:3px;height:18px;background:var(--gold);transform:scaleY(.2);transform-origin:50% 100%}.mu span{margin:3px 0 0 8px}.mu:not(.an) span{text-decoration:line-through}
+.mu.an i{animation:mu .9s ease-in-out infinite alternate}.mu i:nth-child(2){animation-delay:-.5s!important}.mu i:nth-child(3){animation-delay:-.2s!important}.mu i:nth-child(4){animation-delay:-.7s!important}@keyframes mu{to{transform:scaleY(1)}}
+.mu:focus-visible{outline:2px solid #fff3c4;outline-offset:3px}@media(prefers-reduced-motion:reduce){.mu.an i{animation:none;transform:scaleY(.8)}}
 </style></head><body><canvas aria-hidden="true"></canvas>
 <header><p class="date">31. Dezember 2026<span>Los geht es nach dem Silvestergottesdienst</span></p><h1>Silvester</h1>
 <div class="crew"><div style="--n:0"><i></i><span><img alt="" width="440" height="440" src="img/anni.webp"></span><u></u><b>Anni</b></div><div style="--n:1"><i></i><span><img alt="" width="440" height="440" src="img/chris.webp"></span><u></u><b>Chris</b></div><div style="--n:2"><i></i><span><img alt="" width="440" height="440" src="img/tina.webp"></span><u></u><b>Tina</b></div><div style="--n:3"><i></i><span><img alt="" width="440" height="440" src="img/jani.webp"></span><u></u><b>Jani</b></div><div style="--n:4"><i></i><span><img alt="" width="440" height="440" src="img/heloisa2.webp"></span><u></u><b>Heloísa</b></div><div style="--n:5"><i></i><span><img alt="" width="440" height="440" src="img/jens.webp"></span><u></u><b>Jens</b></div></div>
@@ -77,7 +81,7 @@ label{flex:1;display:flex;align-items:center;gap:12px;padding:9px 0 6px;cursor:p
 <g clip-path="url(#bl)"><path class="wine" d="M0 20H120V60H0Z" fill="url(#w)"/><path class="top" d="M0 20H120" fill="none" stroke="#fff3c9" stroke-width="2.4"/></g>
 <path d="M8 8C10 44 34 58 60 58S110 44 112 8Z" fill="none" stroke="url(#g)" stroke-width="2.6"/><path d="M22 24C26 38 34 45 44 48" fill="none" stroke="#fffbe8" stroke-width="3" stroke-linecap="round" opacity=".8"/><g fill="#fff8dd"><circle cx="52" cy="42" r="2"/><circle cx="66" cy="36" r="2.4"/><circle cx="78" cy="40" r="1.7"/></g></g></g><g class="gl" data-r="1" data-x="540" data-y="308" transform="translate(540 308)"><rect width="120" height="110" fill="transparent"/><g class="tilt"><path d="M60 58V100M36 106Q60 94 84 106Z" fill="#e9c975" stroke="url(#g)" stroke-width="3"/><path d="M8 8C10 44 34 58 60 58S110 44 112 8Z" fill="#15120b"/>
 <g clip-path="url(#bl)"><path class="wine" d="M0 20H120V60H0Z" fill="url(#w)"/><path class="top" d="M0 20H120" fill="none" stroke="#fff3c9" stroke-width="2.4"/></g>
-<path d="M8 8C10 44 34 58 60 58S110 44 112 8Z" fill="none" stroke="url(#g)" stroke-width="2.6"/><path d="M22 24C26 38 34 45 44 48" fill="none" stroke="#fffbe8" stroke-width="3" stroke-linecap="round" opacity=".8"/><g fill="#fff8dd"><circle cx="52" cy="42" r="2"/><circle cx="66" cy="36" r="2.4"/><circle cx="78" cy="40" r="1.7"/></g></g></g></g><path d="M0 636H1200" stroke="#e8c56d" stroke-width="5"/><path d="M0 648H1200" stroke="#e8c56d" stroke-width="1.5"/></svg></header>
+<path d="M8 8C10 44 34 58 60 58S110 44 112 8Z" fill="none" stroke="url(#g)" stroke-width="2.6"/><path d="M22 24C26 38 34 45 44 48" fill="none" stroke="#fffbe8" stroke-width="3" stroke-linecap="round" opacity=".8"/><g fill="#fff8dd"><circle cx="52" cy="42" r="2"/><circle cx="66" cy="36" r="2.4"/><circle cx="78" cy="40" r="1.7"/></g></g></g></g><path d="M0 636H1200" stroke="#e8c56d" stroke-width="5"/><path d="M0 648H1200" stroke="#e8c56d" stroke-width="1.5"/></svg></header><button class="mu" type="button" aria-label="Musik" aria-pressed="false"><i></i><i></i><i></i><i></i><span>Musik</span></button>
 <main><section class="hey"><h2>Wir feiern wieder zusammen!</h2><p>Dieses Jahr wieder alle gemeinsam, mit der ganzen Familie und euren tollen Kindern. Es wird ein großes Fest, und wir lassen es ordentlich krachen.</p>
 <div class="trio"><span>Raclette</span><span>Feuerzangenbowle</span><span>Feuerwerk</span><span>Frühstück</span></div></section>
 <div class="lh"><h2>Damit es an nichts fehlt</h2><p>Es gibt Raclette, und als Nachspeise dieses Mal süßes Raclette. Hier ist die Einkaufsliste für jede Familie.</p></div>
@@ -134,6 +138,17 @@ if(base===null)base=deg;base+=(deg-base)*.012;const d=deg-base;if(Math.abs(d)>5)
 addEventListener('devicemotion',move);
 // iPhone gibt den Sensor nur nach einem Tippen und einer Rückfrage frei
 if(ask&&ios)hd.addEventListener('click',()=>DeviceMotionEvent.requestPermission().catch(()=>{}),{once:true})}
+// Musik: startet von selbst, wo der Browser es erlaubt, sonst beim ersten Tippen
+{const mu=document.querySelector('.mu'),au=new Audio('jazz.mp3'),km='silvester26musik';au.loop=true;au.volume=.55;au.preload='auto';
+let an=true;try{an=localStorage.getItem(km)!=='aus'}catch{}
+const zeig=()=>{const p=!au.paused;mu.classList.toggle('an',p);mu.setAttribute('aria-pressed',p)},los=()=>au.play().catch(()=>{});
+au.addEventListener('play',zeig);au.addEventListener('pause',zeig);
+mu.addEventListener('click',()=>{an=au.paused;try{localStorage.setItem(km,an?'an':'aus')}catch{}if(an)los();else au.pause()});
+const erst=e=>{if(!an||!au.paused||e.target.closest?.('.mu'))return;los()};
+for(const t of ['click','touchend','keydown'])addEventListener(t,erst,{passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)au.pause();else if(an&&gespielt)los()});
+let gespielt=false;au.addEventListener('playing',()=>gespielt=true);
+if(an)los()}
 // Goldstaub, Konfetti und Feuerwerk
 const cv=document.querySelector('canvas'),c=cv.getContext('2d'),R=(a,b)=>a+Math.random()*(b-a),G=['#fff3c4','#e8c56d','#cf9f3f','#f7dd95'];
 const glow=document.createElement('canvas');glow.width=glow.height=32;{const x=glow.getContext('2d'),r=x.createRadialGradient(16,16,0,16,16,16);r.addColorStop(0,'rgba(255,244,200,1)');r.addColorStop(.25,'rgba(240,200,105,.65)');r.addColorStop(1,'rgba(232,180,80,0)');x.fillStyle=r;x.fillRect(0,0,32,32)}
@@ -153,5 +168,5 @@ size();const calm=matchMedia('(prefers-reduced-motion:reduce)');
 function go(){cancelAnimationFrame(raf);if(calm.matches)draw(0,1);else if(!document.hidden)raf=requestAnimationFrame(n=>{last=n;next=n+700;loop(n)})}
 go();calm.addEventListener('change',go);document.addEventListener('visibilitychange',go);
 addEventListener('resize',()=>{size();if(calm.matches)draw(0,1)});
-addEventListener('pointerdown',e=>{if(!calm.matches&&!e.target.closest?.('.gl'))boom(e.clientX,e.clientY,40)});
+addEventListener('pointerdown',e=>{if(!calm.matches&&!e.target.closest?.('.gl,.mu'))boom(e.clientX,e.clientY,40)});
 }</script></body></html>
