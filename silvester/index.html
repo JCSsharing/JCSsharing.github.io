@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Silvester mit euch</title>
-<meta name="claude:search" content="Einladung zum Silvesterabend für drei befreundete Familien im Stil von Great Gatsby: schwarz und gold, Champagnerpyramide, Goldstaub und Feuerwerk im Hintergrund, Countdown bis Mitternacht. Mit Einkaufsliste zum Abhaken je Familie.">
+<meta name="claude:search" content="Einladung zum Silvesterabend für drei befreundete Familien im Stil von Great Gatsby: schwarz und gold, Porträts der sechs Gäste, Champagnerpyramide, Goldstaub und Feuerwerk im Hintergrund, Countdown bis Mitternacht. Mit Einkaufsliste zum Abhaken je Familie.">
 <meta name="description" content="Raclette, Feuerzangenbowle, Feuerwerk, Frühstück. 31. Dezember 2026.">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0b0a08">
-<meta property="og:title" content="Silvester mit euch"><meta property="og:description" content="Raclette, Feuerzangenbowle, Feuerwerk, Frühstück. 31. Dezember 2026."><meta property="og:type" content="website"><meta property="og:url" content="https://jcssharing.github.io/silvester/"><meta property="og:image" content="https://jcssharing.github.io/silvester/og2.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:title" content="Silvester mit euch"><meta property="og:description" content="Raclette, Feuerzangenbowle, Feuerwerk, Frühstück. 31. Dezember 2026."><meta property="og:type" content="website"><meta property="og:url" content="https://jcssharing.github.io/silvester/"><meta property="og:image" content="https://jcssharing.github.io/silvester/og3.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <style>
 @font-face{font-family:Limelight;src:url(fonts/Limelight.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Josefin;src:url(fonts/JosefinSans.woff2) format("woff2");font-weight:300 700;font-display:swap}
@@ -21,6 +21,19 @@ h1{font-size:clamp(54px,min(15.5vw,21svh),176px);line-height:1;padding:0 .05em}
 .who{font-size:clamp(18px,2.6vw,26px);padding:0 34px;margin-top:10px;text-wrap:balance}.who span{white-space:nowrap}.who em{color:var(--gold);font-style:normal;padding:0 .4em}
 .date{color:var(--gold);font-size:clamp(20px,3vw,30px);margin-bottom:12px}
 .cd{display:flex;gap:clamp(12px,3vw,34px);margin-top:26px}.cd div{width:clamp(58px,9vw,92px)}.cd b{display:block;font-size:clamp(34px,6vw,60px);line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}.cd small{font-size:15px}
+.crew{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(6px,1.4vw,20px);width:min(1080px,88vw);margin:clamp(18px,3svh,34px) auto 34px}
+.crew>div{position:relative;aspect-ratio:1;cursor:pointer;animation:rise .9s cubic-bezier(.2,1.3,.4,1) backwards;animation-delay:calc(var(--n)*.16s + .3s)}
+.crew i{position:absolute;inset:14% 7% 0;border-radius:50%;border:2px solid var(--gold);outline:1px solid var(--dim);outline-offset:3px;overflow:hidden;background:#0b0a08}
+.crew i:before{content:"";position:absolute;inset:-25%;background:repeating-conic-gradient(#7a5a22 0 2deg,transparent 2deg 12deg);opacity:.75;animation:turn 60s linear infinite}
+.crew i:after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#0b0a08cc 20%,transparent 70%)}
+.crew span{position:absolute;inset:0;clip-path:url(#bust)}
+.crew img{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 90%;animation:sway 4.6s ease-in-out infinite alternate;animation-delay:calc(var(--n)*-1.3s)}
+.crew u{position:absolute;inset:14% 7% 0;border-radius:50%;overflow:hidden}.crew u:before{content:"";position:absolute;inset:-20% auto -20% -60%;width:38%;background:linear-gradient(90deg,transparent,#fff6d255,transparent);transform:skewX(-18deg);animation:glint 7s ease-in-out infinite;animation-delay:calc(var(--n)*.35s + 1.6s)}
+.crew b{position:absolute;top:100%;left:0;right:0;margin-top:9px;font:400 clamp(17px,2vw,24px)/1.1 Limelight,serif;color:var(--iv)}
+.crew>.hop{animation:hop .6s ease}
+@keyframes rise{from{opacity:0;transform:translateY(46px) scale(.6)}}@keyframes turn{to{transform:rotate(1turn)}}@keyframes sway{from{transform:rotate(-2.4deg) translateY(1%)}to{transform:rotate(2.4deg) translateY(-1%)}}@keyframes glint{0%,70%{left:-60%}100%{left:130%}}@keyframes hop{40%{transform:translateY(-14%) rotate(3deg)}}
+@media(max-width:700px){.crew{grid-template:repeat(2,auto)/repeat(3,1fr);grid-auto-flow:column;width:min(400px,84vw);gap:36px 8px}.crew~.art{min-height:250px}}
+@media(prefers-reduced-motion:reduce){.crew *,.crew>div{animation:none!important}}
 .art{display:block;width:100%;flex:1 1 300px;min-height:clamp(300px,34vw,560px);max-height:680px;margin-top:auto}
 main{padding:clamp(40px,6vw,80px) max(16px,4vw)}main>*{max-width:1240px;margin-inline:auto}
 .trio{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 30px;font:400 clamp(25px,4vw,42px)/1.15 Limelight,serif;color:var(--gold);margin-top:clamp(30px,4vw,48px)}
@@ -41,8 +54,9 @@ label{flex:1;display:flex;align-items:center;gap:12px;padding:9px 0 6px;cursor:p
 @media(min-width:960px){.g{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style></head><body><canvas aria-hidden="true"></canvas>
 <header><p class="date">31. Dezember 2026</p><h1>Silvester</h1>
-<p class="who"><span>Anni &amp; Chris</span> <em>◆</em> <span>Tina &amp; Janni</span> <em>◆</em> <span>Heloísa &amp; Jens</span></p>
+<div class="crew"><div style="--n:0"><i></i><span><img alt="" width="440" height="440" src="img/anni.webp"></span><u></u><b>Anni</b></div><div style="--n:1"><i></i><span><img alt="" width="440" height="440" src="img/chris.webp"></span><u></u><b>Chris</b></div><div style="--n:2"><i></i><span><img alt="" width="440" height="440" src="img/tina.webp"></span><u></u><b>Tina</b></div><div style="--n:3"><i></i><span><img alt="" width="440" height="440" src="img/janni.webp"></span><u></u><b>Janni</b></div><div style="--n:4"><i></i><span><img alt="" width="440" height="440" src="img/heloisa.webp"></span><u></u><b>Heloísa</b></div><div style="--n:5"><i></i><span><img alt="" width="440" height="440" src="img/jens.webp"></span><u></u><b>Jens</b></div></div>
 <div class="cd" role="timer" aria-label="Countdown bis Mitternacht"><div><b>0</b><small>Tage</small></div><div><b>00</b><small>Stunden</small></div><div><b>00</b><small>Minuten</small></div><div><b>00</b><small>Sekunden</small></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="bust" clipPathUnits="objectBoundingBox"><path d="M0 0H1V.57H.93A.43 .43 0 0 1 .07 .57H0Z"/></clipPath></svg>
 <svg class="art" viewBox="0 0 1200 660" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Champagnerpyramide vor Art-déco-Skyline">
 <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1" ><stop offset="0" stop-color="#fbeab0"/><stop offset=".5" stop-color="#d3a548"/><stop offset="1" stop-color="#8c6420"/></linearGradient><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7dc8c"/><stop offset="1" stop-color="#c78e2c"/></linearGradient>
 <radialGradient id="h" gradientUnits="userSpaceOnUse" cx="600" cy="640" r="900"><stop offset=".25" stop-color="#e8c56d"/><stop offset=".75" stop-color="#a87b2c" stop-opacity=".55"/><stop offset="1" stop-color="#a87b2c" stop-opacity="0"/></radialGradient><symbol id="c" viewBox="0 0 120 112" overflow="visible"><path d="M8 8C10 44 34 58 60 58S110 44 112 8Z" fill="#15120b"/><path d="M12 20C17 46 38 54 60 54S103 46 108 20Z" fill="url(#w)"/><path d="M12 20H108" stroke="#fff3c9" stroke-width="2"/><path d="M8 8C10 44 34 58 60 58S110 44 112 8Z" fill="none" stroke="url(#g)" stroke-width="2.6"/><path d="M22 24C26 38 34 45 44 48" fill="none" stroke="#fffbe8" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M60 58V100M36 106Q60 94 84 106Z" fill="#e9c975" stroke="url(#g)" stroke-width="3"/>
@@ -63,6 +77,7 @@ for(const e of q){e.checked=!!s[e.id];e.addEventListener('change',()=>{s[e.id]=e
 const end=Date.parse('2027-01-01T00:00:00+01:00'),cd=[...document.querySelectorAll('.cd b')],p2=n=>String(n).padStart(2,'0');
 function tick(){const t=Math.max(0,Math.floor((end-Date.now())/1000));[Math.floor(t/86400),p2(Math.floor(t/3600)%24),p2(Math.floor(t/60)%60),p2(t%60)].forEach((v,i)=>cd[i].textContent=v)}
 tick();setInterval(tick,1000);
+for(const d of document.querySelectorAll('.crew>div'))d.addEventListener('click',()=>{d.classList.remove('hop');void d.offsetWidth;d.classList.add('hop')});
 // Goldstaub, Konfetti und Feuerwerk
 const cv=document.querySelector('canvas'),c=cv.getContext('2d'),R=(a,b)=>a+Math.random()*(b-a),G=['#fff3c4','#e8c56d','#cf9f3f','#f7dd95'];
 const glow=document.createElement('canvas');glow.width=glow.height=32;{const x=glow.getContext('2d'),r=x.createRadialGradient(16,16,0,16,16,16);r.addColorStop(0,'rgba(255,244,200,1)');r.addColorStop(.25,'rgba(240,200,105,.65)');r.addColorStop(1,'rgba(232,180,80,0)');x.fillStyle=r;x.fillRect(0,0,32,32)}
