@@ -81,7 +81,7 @@ label{flex:1;display:flex;align-items:center;gap:12px;padding:9px 0 6px;cursor:p
 <g clip-path="url(#bl)"><path class="wine" d="M0 20H120V60H0Z" fill="url(#w)"/><path class="top" d="M0 20H120" fill="none" stroke="#fff3c9" stroke-width="2.4"/></g>
 <path d="M8 8C10 44 34 58 60 58S110 44 112 8Z" fill="none" stroke="url(#g)" stroke-width="2.6"/><path d="M22 24C26 38 34 45 44 48" fill="none" stroke="#fffbe8" stroke-width="3" stroke-linecap="round" opacity=".8"/><g fill="#fff8dd"><circle cx="52" cy="42" r="2"/><circle cx="66" cy="36" r="2.4"/><circle cx="78" cy="40" r="1.7"/></g></g></g><g class="gl" data-r="1" data-x="540" data-y="308" transform="translate(540 308)"><rect width="120" height="110" fill="transparent"/><g class="tilt"><path d="M60 58V100M36 106Q60 94 84 106Z" fill="#e9c975" stroke="url(#g)" stroke-width="3"/><path d="M8 8C10 44 34 58 60 58S110 44 112 8Z" fill="#15120b"/>
 <g clip-path="url(#bl)"><path class="wine" d="M0 20H120V60H0Z" fill="url(#w)"/><path class="top" d="M0 20H120" fill="none" stroke="#fff3c9" stroke-width="2.4"/></g>
-<path d="M8 8C10 44 34 58 60 58S110 44 112 8Z" fill="none" stroke="url(#g)" stroke-width="2.6"/><path d="M22 24C26 38 34 45 44 48" fill="none" stroke="#fffbe8" stroke-width="3" stroke-linecap="round" opacity=".8"/><g fill="#fff8dd"><circle cx="52" cy="42" r="2"/><circle cx="66" cy="36" r="2.4"/><circle cx="78" cy="40" r="1.7"/></g></g></g></g><path d="M0 636H1200" stroke="#e8c56d" stroke-width="5"/><path d="M0 648H1200" stroke="#e8c56d" stroke-width="1.5"/></svg></header><button class="mu" type="button" aria-label="Musik" aria-pressed="false"><i></i><i></i><i></i><i></i><span>Musik</span></button>
+<path d="M8 8C10 44 34 58 60 58S110 44 112 8Z" fill="none" stroke="url(#g)" stroke-width="2.6"/><path d="M22 24C26 38 34 45 44 48" fill="none" stroke="#fffbe8" stroke-width="3" stroke-linecap="round" opacity=".8"/><g fill="#fff8dd"><circle cx="52" cy="42" r="2"/><circle cx="66" cy="36" r="2.4"/><circle cx="78" cy="40" r="1.7"/></g></g></g></g><path d="M0 636H1200" stroke="#e8c56d" stroke-width="5"/><path d="M0 648H1200" stroke="#e8c56d" stroke-width="1.5"/></svg></header><button class="mu" type="button" aria-label="Ton" aria-pressed="false"><i></i><i></i><i></i><i></i><span>Ton</span></button>
 <main><section class="hey"><h2>Wir feiern wieder zusammen!</h2><p>Dieses Jahr wieder alle gemeinsam, mit der ganzen Familie und euren tollen Kindern. Es wird ein großes Fest, und wir lassen es ordentlich krachen.</p>
 <div class="trio"><span>Raclette</span><span>Feuerzangenbowle</span><span>Feuerwerk</span><span>Frühstück</span></div></section>
 <div class="lh"><h2>Damit es an nichts fehlt</h2><p>Es gibt Raclette, und als Nachspeise dieses Mal süßes Raclette. Hier ist die Einkaufsliste für jede Familie.</p></div>
@@ -138,16 +138,22 @@ if(base===null)base=deg;base+=(deg-base)*.012;const d=deg-base;if(Math.abs(d)>5)
 addEventListener('devicemotion',move);
 // iPhone gibt den Sensor nur nach einem Tippen und einer Rückfrage frei
 if(ask&&ios)hd.addEventListener('click',()=>DeviceMotionEvent.requestPermission().catch(()=>{}),{once:true})}
-// Musik: startet von selbst, wo der Browser es erlaubt, sonst beim ersten Tippen
-{const mu=document.querySelector('.mu'),au=new Audio('jazz.mp3'),km='silvester26musik';au.loop=true;au.volume=.55;au.preload='auto';
-let an=true;try{an=localStorage.getItem(km)!=='aus'}catch{}
-const zeig=()=>{const p=!au.paused;mu.classList.toggle('an',p);mu.setAttribute('aria-pressed',p)},los=()=>au.play().catch(()=>{});
-au.addEventListener('play',zeig);au.addEventListener('pause',zeig);
-mu.addEventListener('click',()=>{an=au.paused;try{localStorage.setItem(km,an?'an':'aus')}catch{}if(an)los();else au.pause()});
-const erst=e=>{if(!an||!au.paused||e.target.closest?.('.mu'))return;los()};
-for(const t of ['click','touchend','keydown'])addEventListener(t,erst,{passive:true});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)au.pause();else if(an&&gespielt)los()});
-let gespielt=false;au.addEventListener('playing',()=>gespielt=true);
+// Ton: Musik im Hintergrund, Feuerwerkssalve am Beginn, ein Knall bei jedem Tippen.
+// Browser geben Ton erst nach dem ersten Tippen frei, dann beginnt beides sofort.
+{const mu=document.querySelector('.mu'),au=new Audio('jazz.mp3'),km='silvester26musik',AC=window.AudioContext||window.webkitAudioContext,cx=AC&&new AC();au.loop=true;au.volume=.55;au.preload='auto';
+let an=true,gespielt=false,salve=false,kb=null,zul=-1;try{an=localStorage.getItem(km)!=='aus'}catch{}
+const KN=[.49,4.44,7.69,10.48,13.25],zeig=()=>{const p=!au.paused;mu.classList.toggle('an',p);mu.setAttribute('aria-pressed',p)};
+const ton=(ab,dauer,laut)=>{const s=cx.createBufferSource(),g=cx.createGain(),t=cx.currentTime;s.buffer=kb;g.gain.setValueAtTime(laut,t);g.gain.setValueAtTime(laut,t+dauer-.3);g.gain.linearRampToValueAtTime(0,t+dauer);s.connect(g).connect(cx.destination);s.start(t,ab,dauer)};
+const beginn=()=>{if(salve||!an||!kb||cx.state!=='running'||document.hidden)return;salve=true;ton(15.7,3.8,.5);if(!calm.matches)for(const [ms,x,y] of [[0,.25,.2],[110,.75,.28],[500,.5,.14],[900,.35,.36],[950,.8,.12]])setTimeout(()=>boom(x*W,y*H,60),ms)};
+const knall=()=>{if(!an||!salve||!kb||cx.state!=='running')return;let i;do i=Math.floor(Math.random()*KN.length);while(i===zul);zul=i;ton(KN[i],2.1,.45)};
+const los=()=>{au.play().catch(()=>{});cx?.resume().then(beginn).catch(()=>{})};
+if(cx){cx.addEventListener('statechange',beginn);fetch('knall.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((j,n)=>cx.decodeAudioData(b,j,n))).then(b=>{kb=b;beginn()}).catch(()=>{})}
+au.addEventListener('play',zeig);au.addEventListener('pause',zeig);au.addEventListener('playing',()=>gespielt=true);
+mu.addEventListener('click',()=>{an=au.paused;try{localStorage.setItem(km,an?'an':'aus')}catch{}if(an)los();else{au.pause();cx?.suspend()}});
+const frei=e=>{if(an&&!e.target.closest?.('.mu')&&(au.paused||cx&&cx.state!=='running'))los()};
+for(const t of ['click','touchend','keydown'])addEventListener(t,frei,{passive:true});
+addEventListener('pointerup',e=>{if(!e.target.closest?.('.mu'))knall()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){au.pause();cx?.suspend()}else if(an&&gespielt)los()});
 if(an)los()}
 // Goldstaub, Konfetti und Feuerwerk
 const cv=document.querySelector('canvas'),c=cv.getContext('2d'),R=(a,b)=>a+Math.random()*(b-a),G=['#fff3c4','#e8c56d','#cf9f3f','#f7dd95'];
