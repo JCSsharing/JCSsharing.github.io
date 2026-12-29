@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Willibalds Liederplaner</title>
+<meta name="claude:search" content="Liederplaner für ein Kirchen-Musikteam: Setlist für den nächsten Gottesdienst bauen, Lieder verwalten, sehen wie oft und wann zuletzt gespielt wurde. Oben eine dunkle Liedertafel in der Farbe des Kirchenjahrs. Auch Lobpreis-Planer oder Worship-Planer genannt.">
+<meta name="robots" content="noindex,nofollow"><meta name="description" content="Setlist planen, Lieder pflegen, Einsätze zählen.">
+<style>
+@font-face{font-family:Barlow;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--ink:light-dark(#191919,#f1f1ee);--mut:light-dark(#5c5c58,#b0b0a8);--line:light-dark(#dcdcd6,#35352f);--soft:light-dark(#f3f3ef,#20201d);--lit:#5b2a86;--on:#fff;--tafel:#23231f;--ok:light-dark(#1b6b3c,#7fd19c);--warn:light-dark(#9a4a00,#f2b26b);--bad:light-dark(#b01e2a,#ff8f92);--acc:light-dark(#5b2a86,#c9a4ee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:600;line-height:1.08;margin:0}
+h2{font-size:32px}h3{font-size:22px}p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer;font-weight:600;text-decoration:none;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:hover,.btn:hover{border-color:var(--ink)}
+.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ico{width:44px;padding:0;flex:none}
+input,select,textarea{min-height:44px;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label{display:block;font-weight:600;font-size:14px}label>input,label>select,label>textarea{font-weight:400;font-size:16px;margin-top:4px}
+a{color:inherit}
+.w{padding-inline:max(16px,calc((100vw - 1240px)/2))}
+header{background:var(--lit);color:var(--on);padding-block:14px 0;transition:background .3s}
+.top{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;justify-content:space-between}
+.top b{font-size:18px}
+nav{display:flex;gap:2px;overflow-x:auto}
+nav a{flex:none;padding:10px 12px;text-decoration:none;font-weight:600;border-bottom:4px solid transparent}
+nav a[aria-current]{border-color:var(--on)}
+.day{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:end;justify-content:space-between;padding-block:22px 18px}
+.day h1{font-size:clamp(32px,6vw,52px)}
+.day div:last-child{display:flex;gap:8px}
+header button{background:transparent;border-color:currentColor}
+.plan{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;padding-block:0 40px;background:linear-gradient(var(--lit) 90px,transparent 90px)}
+.tafel{background:var(--tafel);color:#f4f3ea;border-radius:10px;padding:8px 0;list-style:none;margin:0;box-shadow:0 1px 0 #0006}
+.tafel li{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:4px 8px;align-items:center;padding:10px 12px;border-bottom:1px solid #ffffff1f}
+.tafel li:last-child{border:0}
+.tafel li.on{background:#ffffff14}
+.tafel .num{font-size:40px;text-align:center}
+.tafel .t{font-size:19px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.tafel small{font-size:14px;color:#cfcdc0}
+.tafel button,.tafel select,.tafel input{background:transparent;border-color:#ffffff40;color:inherit}
+.tafel option{color:#191919;background:#fff}
+.tafel .row{display:flex;gap:6px}
+.tafel .sub{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tafel .sub select{width:auto;flex:1 1 140px;max-width:220px}.tafel .sub input{width:92px}
+.leer{all:unset;cursor:pointer;color:#cfcdc0;font-size:18px;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.felder{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.rat{padding:0;margin:18px 0 0;list-style:none}
+.rat li{padding:9px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:86px 1fr;gap:10px}
+.g{color:var(--ok)}.y{color:var(--warn)}.r{color:var(--bad)}.g,.y,.r{font-weight:600}
+aside{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px;align-self:start}
+aside h2{font-size:26px}
+.liste{list-style:none;margin:10px 0 0;padding:0}
+.liste>li{border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;padding:8px 0}
+.liste>li>div{flex:1}.liste b{overflow-wrap:anywhere;font-weight:600}
+.liste small,.mut{color:var(--mut);font-size:14px}
+main>section{padding-block:28px 56px}main>#s-planen{padding-block:0}
+.kopf{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:end;margin-bottom:16px}
+.filter{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px}
+.lied{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:minmax(0,1fr) 70px 110px 120px;gap:12px;align-items:center;padding:11px 4px;border-top:1px solid var(--line)}
+.lied:hover{background:var(--soft)}.lied:focus-visible{outline:3px solid var(--acc)}
+.lied .num{font-size:28px;text-align:right}
+.aus b{text-decoration:line-through;font-weight:400}
+.zahlen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0 36px}
+.zahlen .num{font-size:clamp(40px,7vw,68px)}
+.zwei{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px}
+.bal{display:grid;grid-template-columns:minmax(0,1fr) 44%;gap:12px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.bal i{display:flex;align-items:center;gap:8px;font-style:normal;font-weight:600}
+.bal i::before{content:"";width:calc(var(--p)*.8%);height:16px;background:var(--acc);border-radius:2px;flex:none}
+.hm{border-collapse:collapse;width:100%;min-width:620px}
+.hm th{font-size:13px;font-weight:600;padding:4px;text-align:center}.hm th:first-child{text-align:left;width:250px;font-size:15px}
+.hm td{height:30px;text-align:center;font-weight:600;border:2px solid var(--bg);background:var(--soft)}
+.hm .a1{background:light-dark(#dccbee,#3f2b57)}.hm .a2{background:light-dark(#a97fd0,#6f4a99);color:light-dark(#191919,#fff)}.hm .a3{background:light-dark(#5b2a86,#c9a4ee);color:light-dark(#fff,#191919)}
+.scroll{overflow-x:auto}
+details{border-top:1px solid var(--line);padding:4px 0}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:12px;font-weight:600}summary::marker{content:""}summary span:first-child,summary span:last-child{flex:none}summary span:last-child{margin-left:auto;font-weight:400;color:var(--mut)}
+.regel{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:8px 40px;padding:20px 0;border-top:1px solid var(--line)}
+.regel p{max-width:68ch}
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:90dvh;overflow:auto;padding:20px}
+dialog::backdrop{background:#000a}
+dialog form{display:grid;gap:14px}
+.th{display:flex;flex-wrap:wrap;gap:6px;border:0;padding:0;margin:0}.th label{font-weight:400;font-size:15px;border:1px solid var(--line);border-radius:6px;padding:0 12px;min-height:44px;display:flex;gap:8px;align-items:center;cursor:pointer}.th input{width:18px;min-height:18px;margin:0}
+.th legend{font-weight:600;font-size:14px;margin-bottom:4px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:8px;padding:6px 8px 6px 16px;display:flex;gap:14px;align-items:center;max-width:calc(100vw - 24px);z-index:9}
+#toast button{background:transparent;color:inherit;border-color:currentColor}
+footer{border-top:1px solid var(--line);padding-block:20px 40px;color:var(--mut);font-size:14px}
+#druck{display:none}
+@media(max-width:860px){.plan,.zwei{grid-template-columns:minmax(0,1fr)}.regel{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.day div:last-child{flex:none}.tafel .sub{grid-column:1/-1}.tafel .sub input{width:80px;padding-inline:8px}.tafel .sub button{padding-inline:9px}.tafel .sub select{flex:1 1 100px}.day{flex-wrap:nowrap;align-items:center;gap:10px}.filter,.zahlen{grid-template-columns:repeat(2,minmax(0,1fr))}.filter>:first-child{grid-column:1/-1}.lied{grid-template-columns:minmax(0,1fr) 44px 100px}.lied .wann{display:none}.tafel li{grid-template-columns:36px minmax(0,1fr) auto;padding-inline:8px}.tafel .num{font-size:32px}.tafel .t{font-size:17px}.rat li{grid-template-columns:78px 1fr}.hm th:first-child{width:150px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body>*{display:none!important}#druck{display:block!important;color:#000;background:#fff;font-size:15pt}#druck h1{font-size:28pt;margin-bottom:4pt}#druck li{padding:7pt 0;border-bottom:1px solid #999}}
+</style></head><body>
+<header class="w"><div class="top"><b>Willibalds Liederplaner</b><nav aria-label="Bereiche"><a href="#planen">Planen</a><a href="#lieder">Lieder</a><a href="#verlauf">Verlauf</a><a href="#auswertung">Auswertung</a><a href="#wissen">So plant ihr gut</a></nav></div>
+<div class="day" id="day"></div></header>
+<main>
+<section id="s-planen"><div class="plan w"><div><ol class="tafel" id="tafel"></ol><div class="bar" id="planbar"></div><div class="felder">
+<label>Datum<input type="date" id="p-d"></label><label>Anlass<input id="p-a" placeholder="z. B. Gottesdienst, Lobpreisabend" maxlength="80"></label>
+<label style="grid-column:1/-1">Predigtthema oder Notiz<input id="p-n" maxlength="200" placeholder="Hilft bei der Auswahl fürs Themenlied"></label></div>
+<h3 style="margin-top:28px">Check</h3><ul class="rat" id="rat"></ul></div>
+<aside><h2 id="v-t">Vorschläge</h2><p class="mut" id="v-s"></p><input type="search" id="v-q" placeholder="Lied suchen" aria-label="Lied suchen" style="margin-top:12px"><ul class="liste" id="v-l"></ul></aside></div></section>
+<section id="s-lieder" class="w" hidden><div class="kopf"><h2 id="l-t">Lieder</h2><button class="pri" data-neu>Neues Lied</button></div>
+<div class="filter"><input type="search" id="l-q" placeholder="Titel, CCLI-Nummer oder Tonart" aria-label="Lieder suchen"><select id="l-th" aria-label="Thema"></select><select id="l-am" aria-label="Ampel"><option value="">Jede Ampel</option><option>Frei</option><option>Kürzlich</option><option>Gerade erst</option><option>Geplant</option><option>Ohne Einsatz</option><option value="aus">Pause oder raus</option></select><select id="l-so" aria-label="Sortierung"><option value="n">Titel A bis Z</option><option value="z">Oft gespielt zuerst</option><option value="w">Lange her zuerst</option></select></div>
+<div id="l-l" style="margin-top:14px"></div></section>
+<section id="s-verlauf" class="w" hidden><div class="kopf"><h2>Verlauf</h2><button data-altplan>Vergangenen Termin nachtragen</button></div><div id="h-l"></div>
+<h3 style="margin-top:40px">CCLI-Liste</h3><p class="mut">Welche Lieder wie oft in einem Monat liefen, fertig zum Übertragen in die CCLI-Meldung.</p><div class="bar"><select id="c-m" aria-label="Monat" style="width:auto"></select><button data-ccli>Liste kopieren</button></div><ul class="liste" id="c-l"></ul></section>
+<section id="s-auswertung" class="w" hidden></section>
+<section id="s-wissen" class="w" hidden><h2>So plant ihr gut</h2><p class="mut" style="margin:8px 0 20px;max-width:68ch">Was Musikteams und Kirchenmusiker empfehlen, und wo der Planer es euch abnimmt.</p><div id="r-l"></div></section>
+</main>
+<footer class="w"><p id="f-s"></p><div class="bar"><button data-sichern>Stand sichern</button><button data-laden>Stand laden</button><button data-reset>Eigene Änderungen verwerfen</button></div><input type="file" id="datei" accept=".json,application/json" hidden></footer>
+<div id="toast" role="status" hidden></div>
+<dialog id="dlg"></dialog><div id="druck"></div>
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),KEY='willibald-liederplaner-1';
+const THEMEN={L:'Lob',A:'Anbetung',K:'Kreuz & Gnade',V:'Vertrauen',H:'Hingabe & Gebet',G:'Heiliger Geist',B:'Bekenntnis',S:'Segen & Sendung',O:'Ostern',W:'Advent & Weihnachten'};
+const STELLEN={ankommen:['Ankommen','L'],lob:['Lob','L'],anbetung:['Anbetung','A'],thema:['Zum Thema','VBKOW'],abendmahl:['Abendmahl und Stille','K'],antwort:['Antwort nach der Predigt','HG'],segen:['Segen und Sendung','SV']};
+const STD=['ankommen','lob','anbetung','thema','antwort','segen'];
+const TON='C Db D Eb E F Gb G Ab A Bb H Cm C#m Dm Ebm Em Fm F#m Gm G#m Am Bbm Hm'.split(' ');
+const MON='Jan Feb Mär Apr Mai Jun Jul Aug Sep Okt Nov Dez'.split(' ');
+const pd=i=>{const[a,b,c]=i.split('-').map(Number);return new Date(a,b-1,c)},iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),diff=(a,b)=>Math.round((pd(a)-pd(b))/864e5);
+const lang=i=>pd(i).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),kurz=i=>pd(i).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'});
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss');
+const heute=()=>iso(new Date());
+
+/* Kirchenjahr (evangelisch) */
+function ostern(y){const a=y%19,b=y/100|0,c=y%100,d=b>>2,e=b%4,f=(b+8)/25|0,g=(b-f+1)/3|0,h=(19*a+b-d-g+15)%30,i=c>>2,k=c%4,l=(32+2*e+2*i-h-k)%7,m=(a+11*h+22*l)/451|0,n=h+l-7*m+114;return new Date(y,(n/31|0)-1,n%31+1)}
+function kirchentag(i){
+ const d=pd(i),y=d.getFullYear(),so=d.getDay()===0,o=diff(i,iso(ostern(y))),md=i.slice(5),v='violett',w='weiss',g='gruen',r='rot';
+ const w4=plus(new Date(y,11,24),-new Date(y,11,24).getDay()),adv=iso(plus(w4,-21)),na=diff(i,adv);
+ const fest={'12-24':['Heiligabend',w],'12-25':['1. Weihnachtstag',w],'12-26':['2. Weihnachtstag',w],'12-31':['Altjahrsabend',w],'01-01':['Neujahr',w],'01-06':['Epiphanias',w],'10-31':['Reformationstag',r]}[md];if(fest)return fest;
+ const b={'-49':['Estomihi',g],'-46':['Aschermittwoch',v],'-42':['Invokavit',v],'-35':['Reminiszere',v],'-28':['Okuli',v],'-21':['Lätare',v],'-14':['Judika',v],'-7':['Palmsonntag',v],'-3':['Gründonnerstag',w],'-2':['Karfreitag','schwarz'],'-1':['Karsamstag','schwarz'],'0':['Ostersonntag',w],'1':['Ostermontag',w],'7':['Quasimodogeniti',w],'14':['Misericordias Domini',w],'21':['Jubilate',w],'28':['Kantate',w],'35':['Rogate',w],'39':['Christi Himmelfahrt',w],'42':['Exaudi',w],'49':['Pfingstsonntag',r],'50':['Pfingstmontag',r],'56':['Trinitatis',w]}[o];if(b)return b;
+ if(na===-11)return['Buß- und Bettag',v];
+ const farbe=na>=0&&md<'12-24'?v:md>='12-24'||md<='01-06'?w:o<-46?g:o<0?v:o<49?w:o<56?r:g;
+ if(!so)return[null,farbe];
+ if(na>=0&&na<28)return[na/7+1+'. Advent',v];
+ if(md>'12-26')return['1. Sonntag nach Weihnachten',w];
+ if(md<'01-06')return['2. Sonntag nach Weihnachten',w];
+ if(md<='02-02'){const n=Math.ceil((+md.slice(3)+(md<'02'?0:31)-6)/7);return iso(plus(d,7)).slice(5)>'02-02'?['Letzter Sonntag nach Epiphanias',w]:[n+'. Sonntag nach Epiphanias',g]}
+ if(o<-49)return[{'-56':'Sexagesimä','-63':'Septuagesimä','-70':'4. Sonntag vor der Passionszeit','-77':'5. Sonntag vor der Passionszeit'}[o]||'Sonntag vor der Passionszeit',g];
+ if(na===-7)return['Ewigkeitssonntag',w];if(na===-14)return['Vorletzter Sonntag des Kirchenjahres',g];if(na===-21)return['Drittletzter Sonntag des Kirchenjahres',g];
+ if(md>='10-01'&&md<='10-07')return['Erntedank',g];
+ return[(o-56)/7+'. Sonntag nach Trinitatis',g]}
+const FARBE={violett:['#5b2a86','#fff'],weiss:['#f0c02c','#191919'],gruen:['#1f6b43','#fff'],rot:['#b3202c','#fff'],schwarz:['#111','#fff']};
+
+/* Daten: Grundbestand aus daten.json, eigene Änderungen liegen darüber */
+let B={lieder:[],termine:[]},X={s:{},g:{}},Z=[],plan,sel=0,q='';
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x?.s&&x?.g)X=x}catch{}
+const sichern=()=>{try{localStorage.setItem(KEY,JSON.stringify(X));return 1}catch{return 0}};
+let S=[],M=new Map,G=[],U=new Map;
+function bau(){
+ S=B.lieder.map(s=>({...s,...X.s[s.i]}));const ids=new Set(S.map(s=>s.i));
+ for(const[i,s]of Object.entries(X.s))if(!ids.has(i))S.push({i,th:'',...s});
+ S=S.filter(s=>!s.weg&&s.n).sort((a,b)=>norm(a.n).localeCompare(norm(b.n),'de'));M=new Map(S.map(s=>[s.i,s]));
+ const t=new Map(B.termine.map(t=>[t.d,{id:t.d,d:t.d,a:'',n:'',r:t.l.map(i=>({i}))}]));
+ for(const[i,g]of Object.entries(X.g))t.set(i,{id:i,...g});
+ G=[...t.values()].filter(g=>!g.weg).sort((a,b)=>a.d<b.d?-1:1);
+ U=new Map(S.map(s=>[s.i,[]]));for(const g of G)for(const i of new Set(g.r.map(r=>r.i)))U.get(i)?.push([g.d,g.id])}
+function tu(text,f){Z.push([JSON.stringify(X),JSON.stringify(plan),sel]);if(Z.length>40)Z.shift();f();const ok=sichern();bau();zeig();if(text)toast(text+(ok?'':' (Browser speichert nicht, bitte „Stand sichern“ nutzen)'),1)}
+let tt;function toast(t,u){const e=$('#toast');e.innerHTML='<span></span>'+(u?'<button data-undo>Rückgängig</button>':'');e.firstChild.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,6000)}
+async function kopiere(t,m){try{await navigator.clipboard.writeText(t);toast(m)}catch{dialog('<h3>Zum Kopieren</h3><textarea id="k-t" rows="12" readonly style="margin:12px 0"></textarea><button data-zu>Schließen</button>');$('#k-t').value=t;$('#k-t').select()}}
+
+/* Ampel für ein Datum */
+const zahl=i=>(U.get(i)||[]).filter(u=>u[0]<=heute()).length;
+function ampel(i,am=heute(),ohne){const u=(U.get(i)||[]).filter(x=>x[1]!==ohne),v=u.filter(x=>x[0]<=am).map(x=>x[0]).sort().pop(),n=u.filter(x=>x[0]>am&&x[0]>heute()).map(x=>x[0]).sort()[0],w=v?Math.floor(diff(am,v)/7):null;
+ return n&&diff(n,am)<56?{t:'Geplant',c:'y',v,w,n}:!v?{t:'Ohne Einsatz',c:'',v,w}:w<4?{t:'Gerade erst',c:'r',v,w}:w<8?{t:'Kürzlich',c:'y',v,w}:{t:'Frei',c:'g',v,w}}
+const wann=a=>a.n&&a.t==='Geplant'?'geplant am '+kurz(a.n):a.v?(a.w<1?'diese Woche':a.w===1?'vor 1 Woche':'vor '+a.w+' Wochen'):'noch nie eingetragen';
+const mal=n=>n===1?'1 Mal':n+' Mal';
+function passt(stelle,q=''){const th=STELLEN[stelle]?.[1]||'',drin=new Set(plan.r.map(r=>r.i)),nq=norm(q);
+ return S.filter(s=>!s.st&&!drin.has(s.i)&&(q?norm(s.n+' '+s.c).includes(nq):!th||[...(s.th||'')].some(t=>th.includes(t)))).map(s=>{const a=ampel(s.i,plan.d,plan.id),z=zahl(s.i);return{s,a,z,p:({Frei:40,'Kürzlich':12,'Ohne Einsatz':8}[a.t]||0)+Math.min(z,5)*4+Math.min(a.w||0,40)/4+(th.includes((s.th||' ')[0])?8:0)}}).sort((x,y)=>y.p-x.p)}
+function fuellen(zufall){for(const r of plan.r)if(!r.i){let l=passt(r.o).filter(x=>x.a.t==='Frei'&&x.z);if(!l.length)l=passt(r.o);const x=l[zufall?Math.floor(Math.random()*Math.min(5,l.length)):0];if(x)r.i=x.s.i}}
+function neuerPlan(d){let id=d,n=2;while(G.some(g=>g.id===id))id=d+'-'+n++;return{id,d,a:'',n:'',r:STD.map(o=>({o,i:null}))}}
+const naechster=()=>{let d=new Date();do d=plus(d,1);while(d.getDay());return iso(d)};
+function start(){const k=G.filter(g=>g.d>=heute())[0];if(k)plan=structuredClone(k);else{plan=neuerPlan(naechster());fuellen();plan.neu=1}sel=Math.max(0,plan.r.findIndex(r=>!r.i))}
+function speicher(){const{id,neu,...g}=plan;delete plan.neu;X.g[id]=structuredClone(g)}
+const planTu=(t,f)=>tu(t,()=>{f();speicher()});
+
+/* Ansichten */
+const SEITEN=['planen','lieder','verlauf','auswertung','wissen'];
+const seite=()=>SEITEN.includes(location.hash.slice(1))?location.hash.slice(1):'planen';
+function zeig(){const p=seite();for(const s of SEITEN)$('#s-'+s).hidden=s!==p;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const na=$('nav a[aria-current]');if(na)$('nav').scrollLeft=na.offsetLeft-$('nav').offsetLeft-60;
+ const[n,f]=kirchentag(plan.d),[c,on]=FARBE[f];document.documentElement.style.setProperty('--lit',c);document.documentElement.style.setProperty('--on',on);
+ $('#day').hidden=p!=='planen';({planen:zPlan,lieder:zLieder,verlauf:zVerlauf,auswertung:zAus,wissen:()=>{}})[p]();
+ const e=Object.keys(X.s).length+Object.keys(X.g).length;$('#f-s').textContent=`Liederliste Stand ${kurz(B.stand)}. ${e?e+(e===1?' eigene Änderung liegt':' eigene Änderungen liegen')+' nur in diesem Browser. Mit „Stand sichern“ gebt ihr sie weiter.':'Änderungen speichert der Planer nur in diesem Browser.'}`}
+function zPlan(){
+ const[n]=kirchentag(plan.d);$('#day').innerHTML=`<div><h1>${esc(n||plan.a||'Gottesdienst')}</h1><p>${esc(lang(plan.d))}${plan.neu?', Vorschlag des Planers':''}</p></div><div><button class="ico" data-tag="-7" aria-label="Eine Woche früher">‹</button><button class="ico" data-tag="7" aria-label="Eine Woche später">›</button></div>`;
+ let k=0;$('#tafel').innerHTML=plan.r.map((r,x)=>{const s=M.get(r.i),st=STELLEN[r.o]?.[0]||'Lied',opt=`<select data-o="${x}" aria-label="Stelle im Ablauf">${r.o?'':'<option value="">Stelle wählen</option>'}${Object.entries(STELLEN).map(([o,v])=>`<option value="${o}"${o===r.o?' selected':''}>${v[0]}</option>`).join('')}</select>`;
+  const kn=`<div class="row"><button class="ico" data-hoch="${x}" aria-label="Nach oben"${x?'':' disabled'}>↑</button><button class="ico" data-weg="${x}" aria-label="Zeile entfernen">×</button></div>`;
+  if(!s)return`<li class="${x===sel?'on':''}"><span class="num">·</span><button class="leer" data-sel="${x}">${esc(st)}: Lied wählen</button>${kn}</li>`;
+  const a=ampel(s.i,plan.d,plan.id);k++;
+  return`<li class="${x===sel?'on':''}"><span class="num">${k}</span><div><div class="t">${esc(s.n)}</div><small>${esc(a.t)}, ${esc(wann(a))}</small></div>${kn}<div class="sub">${opt}<input list="ton" data-t="${x}" value="${esc(r.t??s.t??'')}" placeholder="Tonart" aria-label="Tonart" maxlength="6"><button data-sel="${x}">Tauschen</button></div></li>`}).join('')||'<li><span></span>Noch keine Lieder.</li>';
+ $('#planbar').innerHTML=`${plan.neu?'<button class="pri" data-ok>Übernehmen</button>':''}<button data-plus>Lied anhängen</button><button data-wurf>Neu vorschlagen</button><button data-text>Als Text kopieren</button>${location.protocol.startsWith('http')&&!window.claude?'<button data-link>Als Link kopieren</button><button data-druck>Drucken</button>':''}`;
+ for(const[e,v]of[['#p-d',plan.d],['#p-a',plan.a],['#p-n',plan.n]])if(document.activeElement!==$(e))$(e).value=v||'';
+ $('#rat').innerHTML=pruefen().map(([c,w,t])=>`<li><span class="${c}">${w}</span><span>${esc(t)}</span></li>`).join('');zVor()}
+function zVor(){const r=plan.r[sel],o=STELLEN[r?.o],l=passt(r?.o,q).slice(0,q?30:9);
+ $('#v-t').textContent=q?'Suche':o?o[0]:'Vorschläge';$('#v-s').textContent=q?'Treffer aus allen aktiven Liedern':r?(r.i?'Ersatz für „'+(M.get(r.i)?.n||'')+'“':'Passend zum Ablauf, ausgeruht und bekannt zuerst'):'Hängt ein Lied an oder wählt eine Zeile';
+ $('#v-l').innerHTML=l.map(({s,a,z})=>`<li><div><b>${esc(s.n)}</b><br><small><span class="${a.c}">${a.t}</span>, ${esc(wann(a))}, ${mal(z)}</small></div>${/^https:/.test(s.u||'')?`<a class="btn" href="${esc(s.u)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(s.n)} anhören">Hören</a>`:''}<button data-nimm="${esc(s.i)}" aria-label="${esc(s.n)} nehmen">Nehmen</button></li>`).join('')||'<li class="mut">Kein passendes Lied. Sucht nach dem Titel oder legt es unter „Lieder“ an.</li>'}
+function pruefen(){const r=plan.r.filter(x=>M.has(x.i)),o=[],n=x=>M.get(x.i).n,L=l=>l.map(x=>'„'+n(x)+'“').join(', ');
+ const v=G.filter(g=>g.d<heute()).map(g=>g.r.length).sort((a,b)=>a-b),me=v[v.length>>1]||5,am=r.map(x=>[x,ampel(x.i,plan.d,plan.id)]);
+ o.push(r.length>me+3?['y','Viel',`${r.length} Lieder. Üblich sind bei euch etwa ${me}.`]:r.length<3?['y','Wenig',`${r.length} ${r.length===1?'Lied':'Lieder'} bisher. Üblich sind bei euch etwa ${me}.`]:['g','Umfang',`${r.length} Lieder. Üblich sind bei euch etwa ${me}.`]);
+ const fr=am.filter(x=>x[1].t==='Gerade erst').map(x=>x[0]);o.push(fr.length?['r','Zu frisch',L(fr)+(fr.length===1?' lief':' liefen')+' in den vier Wochen davor.']:['g','Abstand','Kein Lied lief in den vier Wochen davor.']);
+ const ge=am.filter(x=>x[1].t==='Geplant').map(x=>x[0]);if(ge.length)o.push(['y','Doppelt',L(ge)+' ist bald noch einmal geplant.']);
+ const ne=r.filter(x=>!zahl(x.i)||M.get(x.i).neu);if(ne.length>1)o.push(['y','Neues',`${ne.length} ungewohnte Lieder: ${L(ne)}. Besser höchstens eins.`]);else if(ne.length&&(ne[0]===r[0]||ne[0]===r.at(-1)))o.push(['y','Neues',L(ne)+' ist ungewohnt. Nicht ganz an den Anfang oder Schluss setzen.']);else o.push(['g','Neues',ne.length?L(ne)+' ist ungewohnt, der Rest ist bekannt.':'Alle Lieder kennt die Gemeinde schon.']);
+ const leer=plan.r.filter(x=>!M.has(x.i)).map(x=>STELLEN[x.o]?.[0]);if(leer.length)o.push(['y','Offen',leer.join(', ')+' noch ohne Lied.']);
+ const ot=r.filter(x=>!(x.t??M.get(x.i).t));if(r.length)o.push(ot.length?['y','Tonart',ot.length===r.length?'Noch keine Tonart eingetragen. Einmal beim Lied hinterlegt, steht sie künftig immer da.':'Fehlt bei '+L(ot)+'.']:['g','Tonart','Alle Tonarten stehen: '+r.map(x=>x.t??M.get(x.i).t).join(', ')+'.']);
+ return o}
+function text(){const[n]=kirchentag(plan.d);let k=0;return[`Lieder ${lang(plan.d)}`,[n,plan.a].filter(Boolean).join(', '),plan.n&&'Thema: '+plan.n,'',...plan.r.filter(r=>M.has(r.i)).map(r=>{const s=M.get(r.i),t=r.t??s.t;return`${++k}. ${s.n}${t?' ('+t+')':''}${r.o?', '+STELLEN[r.o]?.[0]:''}${s.u?'\n   '+s.u:''}`})].filter(x=>x!==false&&x!=null&&x!==undefined).join('\n').replace('\n\n\n','\n\n')}
+function zLieder(){const nq=norm($('#l-q').value.trim()),th=$('#l-th').value,am=$('#l-am').value,so=$('#l-so').value;
+ let l=S.map(s=>({s,a:ampel(s.i),z:zahl(s.i)})).filter(({s,a})=>(!nq||norm(s.n+' '+s.c+' '+(s.t||'')).includes(nq))&&(!th||(th==='-'?!s.th:(s.th||'').includes(th)))&&(am==='aus'?s.st:!am||a.t===am&&!s.st));
+ if(so==='z')l.sort((a,b)=>b.z-a.z);if(so==='w')l.sort((a,b)=>(b.a.w??-1)-(a.a.w??-1));
+ $('#l-t').textContent=l.length===S.length?`${S.length} Lieder`:`${l.length} von ${S.length} Liedern`;
+ $('#l-l').innerHTML=l.map(({s,a,z})=>`<button class="lied${s.st?' aus':''}" data-lied="${esc(s.i)}"><span><b>${esc(s.n)}</b><br><small class="mut">${esc([[...(s.th||'')].map(t=>THEMEN[t]).join(', ')||'ohne Thema',s.t&&'Tonart '+s.t,s.bpm&&s.bpm+' BPM',s.st].filter(Boolean).join(' · '))}</small></span><span class="num" aria-label="${mal(z)} gespielt">${z}</span><span class="${s.st?'mut':a.c}">${s.st||a.t}</span><span class="wann mut">${esc(wann(a))}</span></button>`).join('')||'<p class="mut">Nichts gefunden. Filter leeren oder das Lied neu anlegen.</p>'}
+function zVerlauf(){const h=heute();$('#h-l').innerHTML=[...G].reverse().map(g=>{const[n]=kirchentag(g.d);return`<details><summary><span>${esc(kurz(g.d))}</span><span>${esc([n,g.a].filter(Boolean).join(', ')||pd(g.d).toLocaleDateString('de-DE',{weekday:'long'}))}</span><span>${g.d>h?'geplant, ':''}${g.r.filter(r=>M.has(r.i)).length} Lieder</span></summary><ol>${g.r.filter(r=>M.has(r.i)).map(r=>`<li>${esc(M.get(r.i).n)}${r.t?' ('+esc(r.t)+')':''}</li>`).join('')}</ol><div class="bar" style="margin-bottom:14px"><button data-auf="${esc(g.id)}">Öffnen und ändern</button><button data-dup="${esc(g.id)}">Als Vorlage nehmen</button><button data-del="${esc(g.id)}">Löschen</button></div></details>`}).join('');
+ const ms=[...new Set(G.filter(g=>g.d<=h).map(g=>g.d.slice(0,7)))].reverse(),c=$('#c-m'),al=c.value;c.innerHTML=ms.map(m=>`<option value="${m}">${MON[+m.slice(5)-1]} ${m.slice(0,4)}</option>`).join('');if(ms.includes(al))c.value=al;zCcli()}
+function ccli(){const m=$('#c-m').value,z=new Map;for(const g of G)if(g.d.startsWith(m)&&g.d<=heute())for(const r of g.r)if(M.has(r.i))z.set(r.i,(z.get(r.i)||0)+1);return[...z].map(([i,n])=>[M.get(i),n]).sort((a,b)=>b[1]-a[1]||a[0].n.localeCompare(b[0].n,'de'))}
+function zCcli(){$('#c-l').innerHTML=ccli().map(([s,n])=>`<li><div><b>${esc(s.n)}</b><br><small>CCLI ${esc(s.c||'fehlt')}</small></div><span>${mal(n)}</span></li>`).join('')}
+let jahr;
+function zAus(){const h=heute(),js=[...new Set(G.filter(g=>g.d<=h).map(g=>g.d.slice(0,4)))].reverse();if(!js.includes(jahr))jahr=js[0];
+ const g=G.filter(x=>x.d<=h&&x.d.startsWith(jahr)),z=new Map(S.map(s=>[s.i,Array(12).fill(0)]));let e=0;for(const t of g)for(const r of t.r)if(z.has(r.i)){z.get(r.i)[+t.d.slice(5,7)-1]++;e++}
+ const n=S.map(s=>({s,m:z.get(s.i),z:z.get(s.i).reduce((a,b)=>a+b,0)})).sort((a,b)=>b.z-a.z),top=n.filter(x=>x.z).slice(0,12),akt=n.filter(x=>!x.s.st),lang=akt.map(x=>({...x,a:ampel(x.s.i)})).filter(x=>x.a.t==='Frei').sort((a,b)=>b.a.w-a.a.w).slice(0,8),nie=akt.filter(x=>!zahl(x.s.i)),mx=top[0]?.z||1;
+ const kern=n.filter(x=>x.z>=3).length,ein=n.filter(x=>x.z===1).length,mz=MON.map((_,i)=>n.reduce((a,x)=>a+x.m[i],0)),mm=Math.max(...mz,1),tz=Object.entries(THEMEN).map(([k,v])=>[v,akt.filter(x=>(x.s.th||'').includes(k)).length]),tm=Math.max(...tz.map(x=>x[1]),1);
+ const bal=(l,m)=>l.map(([t,v])=>`<div class="bal"><span>${esc(t)}</span><i style="--p:${v/m*100}">${v}</i></div>`).join('');
+ $('#s-auswertung').innerHTML=`<div class="kopf"><h2>${top[0]?`„${esc(top[0].s.n)}“ ist euer meistgespieltes Lied`:'Noch keine Einsätze'}</h2><select id="a-j" aria-label="Jahr" style="width:auto">${js.map(j=>`<option${j===jahr?' selected':''}>${j}</option>`).join('')}</select></div>
+ <div class="zahlen">${[[g.length,'Termine'],[e,'Einsätze'],[kern,'Lieder drei Mal oder öfter'],[ein,'Lieder nur ein einziges Mal']].map(([a,b])=>`<div><div class="num">${a}</div>${b}</div>`).join('')}</div>
+ <h3>Eure Spitzenlieder übers Jahr</h3><div class="scroll" style="margin:12px 0 40px"><table class="hm"><thead><tr><th>Lied</th>${MON.map(m=>`<th>${m}</th>`).join('')}<th>Summe</th></tr></thead><tbody>${top.map(x=>`<tr><th>${esc(x.s.n)}</th>${x.m.map(v=>`<td class="${v?'a'+Math.min(v,3):''}">${v||''}</td>`).join('')}<td>${x.z}</td></tr>`).join('')}</tbody></table></div>
+ <div class="zwei"><div><h3>Lange nicht gespielt</h3><ul class="liste">${lang.map(x=>`<li><div><b>${esc(x.s.n)}</b><br><small>zuletzt ${kurz(x.a.v)}, ${wann(x.a)}</small></div><button data-dazu="${esc(x.s.i)}">Einplanen</button></li>`).join('')}</ul></div>
+ <div><h3>In der Liste, aber ohne Einsatz</h3><ul class="liste">${nie.map(x=>`<li><div><b>${esc(x.s.n)}</b></div><button data-lied="${esc(x.s.i)}">Ansehen</button></li>`).join('')||'<li>Jedes aktive Lied lief schon.</li>'}</ul></div>
+ <div><h3>Einsätze je Monat</h3>${bal(MON.map((m,i)=>[m,mz[i]]),mm)}</div><div><h3>Themen im Liederpool</h3>${bal(tz,tm)}<p class="mut" style="margin-top:10px">Die Themen sind ein erster Vorschlag nach dem Inhalt der Lieder und beim Lied änderbar. ${akt.filter(x=>!x.s.th).length} Lieder haben noch keins.</p></div></div>`}
+
+/* Dialoge */
+function dialog(h){const d=$('#dlg');d.innerHTML=h;if(!d.open)d.showModal()}
+const zu=()=>$('#dlg').close();
+function liedDlg(i){const s=M.get(i)||{n:'',c:'',u:'',th:''},u=(U.get(i)||[]).map(x=>x[0]).reverse();
+ dialog(`<form id="lf" data-i="${esc(i||'')}"><h3>${i?'Lied bearbeiten':'Neues Lied'}</h3><label>Titel<input id="e-n" required maxlength="140" value="${esc(s.n)}"></label><div class="felder" style="margin:0"><label>CCLI-Liednummer<input id="e-c" inputmode="numeric" pattern="[0-9]*" value="${esc(s.c)}"></label><label>Status<select id="e-st">${['','Pause','Raus'].map(x=>`<option value="${x}"${x===(s.st||'')?' selected':''}>${x||'Aktiv'}</option>`).join('')}</select></label><label>Tonart<input id="e-t" list="ton" maxlength="6" value="${esc(s.t)}"></label><label>Tempo (BPM)<input id="e-b" type="number" min="30" max="240" value="${esc(s.bpm)}"></label></div>
+ <label>Link zum Anhören<input id="e-u" type="url" placeholder="https://" value="${esc(s.u)}"></label><fieldset class="th"><legend>Themen</legend>${Object.entries(THEMEN).map(([k,v])=>`<label><input type="checkbox" value="${k}"${(s.th||'').includes(k)?' checked':''}>${v}</label>`).join('')}<label><input type="checkbox" id="e-neu"${s.neu?' checked':''}>Ist für die Gemeinde neu</label></fieldset>
+ <label>Notiz<textarea id="e-no" rows="2" maxlength="400">${esc(s.no)}</textarea></label>${u.length?`<p class="mut">Einsätze: ${u.map(kurz).join(', ')}</p>`:''}<p class="r" id="e-f" role="alert"></p><div class="bar" style="margin:0"><button class="pri" type="submit">Speichern</button>${/^https:/.test(s.u||'')?`<a class="btn" href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">Hören</a>`:''}${i&&!s.st?`<button type="button" data-dazu="${esc(i)}">Einplanen</button>`:''}<button type="button" data-zu>Abbrechen</button></div></form>`)}
+function dazu(i){if(plan.r.some(r=>r.i===i))return toast('Steht schon in der Setlist');const s=M.get(i);planTu('„'+s.n+'“ eingeplant für '+kurz(plan.d),()=>{const l=plan.r.findIndex(r=>!r.i);if(l>=0)plan.r[l].i=i;else plan.r.push({o:Object.keys(STELLEN).find(o=>[...(s.th||'')].some(t=>STELLEN[o][1].includes(t)))||'thema',i})})}
+const b64=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),unb=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt()));
+const datum=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&iso(pd(s))===s;
+function pruefG(g){if(!g||!datum(g.d)||!Array.isArray(g.r))return null;return{d:g.d,a:String(g.a||'').slice(0,80),n:String(g.n||'').slice(0,200),r:g.r.slice(0,40).map(r=>({...(STELLEN[r?.o]?{o:r.o}:{}),i:typeof r?.i==='string'?r.i:null,...(r?.t?{t:String(r.t).slice(0,6)}:{})})),...(g.weg?{weg:1}:{})}}
+function linkPlan(){const m=location.hash.match(/^#plan=([\w-]+)$/);if(!m)return;history.replaceState(null,'',location.pathname+'#planen');try{const x=JSON.parse(unb(m[1])),g=pruefG(x);if(!g)throw 0;for(const s of(Array.isArray(x.s)?x.s:[]).slice(0,40))if(typeof s?.i==='string'&&s.n&&!M.has(s.i))X.s[s.i]={n:String(s.n).slice(0,140),c:String(s.c||''),u:/^https:/.test(s.u||'')?String(s.u):'',th:''};bau();plan={...neuerPlan(g.d),...g,neu:1};sel=0;toast('Setlist aus dem Link geöffnet. „Übernehmen“ speichert sie bei euch.')}catch{toast('Der Link ist unvollständig')}}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button,[data-lied]');if(!b)return;const d=b.dataset,h=k=>k in d;
+ if(h('undo')){const z=Z.pop();if(z){X=JSON.parse(z[0]);plan=JSON.parse(z[1]);sel=z[2];sichern();bau();zeig();toast('Zurückgenommen')}}
+ else if(h('zu'))zu();
+ else if(h('tag')){const n=iso(plus(pd(plan.d),+d.tag)),k=G.find(g=>g.d===n);if(plan.neu||k||X.g[plan.id]||G.some(g=>g.id===plan.id)){plan=k?structuredClone(k):neuerPlan(n);if(!k){fuellen();plan.neu=1}sel=0;q=$('#v-q').value='';zeig()}}
+ else if(h('sel')){sel=+d.sel;q=$('#v-q').value='';zPlan();if(innerWidth<861)$('aside').scrollIntoView({block:'start'});else $('#v-q').focus()}
+ else if(h('nimm'))planTu('',()=>{if(plan.r[sel]){plan.r[sel].i=d.nimm;delete plan.r[sel].t}else plan.r.push({o:'thema',i:d.nimm});q=$('#v-q').value='';const l=plan.r.findIndex(r=>!r.i);if(l>=0)sel=l;if(innerWidth<861)$('#tafel').scrollIntoView({block:'start'})});
+ else if(h('hoch'))planTu('',()=>{const x=+d.hoch;const A=plan.r[x-1],C=plan.r[x];[A.i,C.i,A.t,C.t]=[C.i,A.i,C.t,A.t];sel=x-1});
+ else if(h('weg'))planTu('Zeile entfernt',()=>{plan.r.splice(+d.weg,1);sel=Math.min(sel,Math.max(0,plan.r.length-1))});
+ else if(h('plus'))planTu('',()=>{plan.r.push({o:'thema',i:null});sel=plan.r.length-1});
+ else if(h('ok'))planTu('Setlist für '+kurz(plan.d)+' gespeichert',()=>{});
+ else if(h('wurf'))tu('Neuer Vorschlag',()=>{for(const r of plan.r){r.i=null;delete r.t}if(!plan.r.length)plan.r=STD.map(o=>({o,i:null}));fuellen(1);if(!plan.neu)speicher()});
+ else if(h('text'))kopiere(text(),'Setlist kopiert');
+ else if(h('link')){const s=plan.r.map(r=>M.get(r.i)).filter(s=>s&&!B.lieder.some(x=>x.i===s.i)).map(({i,n,c,u})=>({i,n,c,u}));kopiere(location.origin+location.pathname+'#plan='+b64(JSON.stringify({d:plan.d,a:plan.a,n:plan.n,r:plan.r,s})),'Link kopiert. Wer ihn öffnet, sieht genau diese Setlist.')}
+ else if(h('druck')){const[n]=kirchentag(plan.d);$('#druck').innerHTML=`<h1>${esc(n||plan.a||'Lieder')}</h1><p>${esc([lang(plan.d),plan.a,plan.n].filter(Boolean).join(' · '))}</p><ol>${plan.r.filter(r=>M.has(r.i)).map(r=>{const s=M.get(r.i),t=r.t??s.t;return`<li><b>${esc(s.n)}</b>${t?' · '+esc(t):''}${s.bpm?' · '+esc(s.bpm)+' BPM':''}<br><small>${esc([STELLEN[r.o]?.[0],s.c&&'CCLI '+s.c,s.no].filter(Boolean).join(' · '))}</small></li>`}).join('')}</ol>`;print()}
+ else if(h('neu'))liedDlg('');
+ else if(h('dazu')){if($('#dlg').open)zu();dazu(d.dazu)}
+ else if(h('lied'))liedDlg(d.lied);
+ else if(h('auf')||h('dup')){const g=G.find(g=>g.id===(d.auf||d.dup));plan=h('auf')?structuredClone(g):{...neuerPlan(naechster()),a:g.a,r:structuredClone(g.r),neu:1};sel=0;location.hash='planen';zeig();scrollTo(0,0)}
+ else if(h('del'))tu('Termin gelöscht',()=>{X.g[d.del]={...(X.g[d.del]||{}),d:d.del.slice(0,10),r:[],weg:1};if(plan.id===d.del){bau();start()}});
+ else if(h('altplan')){plan={...neuerPlan(heute()),r:[],neu:1};sel=0;location.hash='planen';zeig();$('#p-d').focus();toast('Datum wählen und Lieder antippen')}
+ else if(h('ccli'))kopiere('Titel\tCCLI-Nr.\tAnzahl\n'+ccli().map(([s,n])=>[s.n,s.c,n].join('\t')).join('\n'),'CCLI-Liste kopiert');
+ else if(h('sichern')){const t=JSON.stringify({planer:1,...X});if(window.claude)kopiere(t,'Stand kopiert');else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download='liederplaner-'+heute()+'.json';a.click();toast('Datei gespeichert. Auf dem anderen Gerät mit „Stand laden“ öffnen.')}}
+ else if(h('laden'))$('#datei').click();
+ else if(h('reset'))tu('Eigene Änderungen verworfen',()=>{X={s:{},g:{}};bau();start()});
+});
+$('#dlg').addEventListener('submit',e=>{e.preventDefault();const f=e.target,i=f.dataset.i,v=k=>$('#e-'+k).value.trim(),n=v('n'),c=v('c'),u=v('u'),al=S.find(s=>s.i!==i&&(norm(s.n)===norm(n)||c&&s.c===c&&!i));
+ if(!n)return;if(al)return void($('#e-f').textContent='Gibt es schon: „'+al.n+'“');if(u&&!/^https:\/\//.test(u))return void($('#e-f').textContent='Der Link muss mit https:// beginnen');
+ let id=i;if(!id){const b=norm(n).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'lied';let k=2;id=b;while(B.lieder.some(s=>s.i===id)||X.s[id])id=b+'-'+k++}
+ const s={n,c,u,th:[...f.querySelectorAll('.th input[value]:checked')].map(x=>x.value).filter(x=>THEMEN[x]).join(''),t:v('t'),bpm:v('b'),no:v('no'),st:v('st'),neu:$('#e-neu').checked?1:0};zu();tu(i?'Gespeichert':'Lied angelegt',()=>{X.s[id]=s})});
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
+ if('o'in d)planTu('',()=>plan.r[+d.o].o=t.value||undefined);
+ else if('t'in d)planTu('',()=>{const r=plan.r[+d.t],s=M.get(r.i),v=t.value.trim();if(v&&!s.t)X.s[s.i]={...X.s[s.i],t:v};else r.t=v});
+ else if(t.id==='p-d'){if(!datum(t.value))return;if(t.value===plan.d)return;const w=plan.neu;tu('Datum geändert',()=>{const a=plan.id,n={...plan};if(!w)X.g[a]={d:a.slice(0,10),r:[],weg:1};bau();n.d=t.value;n.id=neuerPlan(t.value).id;plan=n;if(!w)speicher()})}
+ else if(t.id==='p-a')planTu('',()=>plan.a=t.value.trim());else if(t.id==='p-n')planTu('',()=>plan.n=t.value.trim());
+ else if(t.id==='c-m')zCcli();else if(t.id==='a-j'){jahr=t.value;zAus()}
+ else if(['l-th','l-am','l-so'].includes(t.id))zLieder();
+ else if(t.id==='datei'&&t.files[0])t.files[0].text().then(x=>{x=JSON.parse(x);if(x.planer!==1||typeof x.s!=='object'||typeof x.g!=='object')throw 0;const s={},g={};for(const[i,v]of Object.entries(x.s))if(v&&typeof v==='object')s[i]=Object.fromEntries(Object.entries(v).map(([k,w])=>[k,typeof w==='number'?w:String(w??'').slice(0,400)]));for(const[i,v]of Object.entries(x.g)){const p=pruefG(v);if(p)g[i]=p}tu('Stand geladen und zusammengeführt',()=>{X={s:{...X.s,...s},g:{...X.g,...g}};bau();start()})}).catch(()=>toast('Das ist keine Datei aus diesem Planer')).finally(()=>t.value='')});
+$('#v-q').addEventListener('input',e=>{q=e.target.value.trim();zVor()});$('#l-q').addEventListener('input',zLieder);
+addEventListener('hashchange',()=>{linkPlan();zeig();scrollTo(0,0)});
+
+const REGELN=[
+['Lieder wiederholen, aber mit Abstand','Vertraute Lieder tragen das Singen, und wer nur alle zwei Wochen kommt, hört ein Lied bei 25 Liedern im Umlauf erst nach rund drei Monaten wieder. Zu viel Abwechslung ist deshalb das größere Risiko als zu viel Wiederholung. Die Ampel zeigt „Gerade erst“ unter vier und „Kürzlich“ unter acht Wochen. Diese Grenzen sind unsere Setzung.',[['Worship Leader','https://worshipleader.com/articles/good-math']]],
+['Neue Lieder langsam einführen','Etwa ein neues Lied im Monat gilt als Obergrenze. Zwei Mal kurz hintereinander singen, dann pausieren. Höchstens eins je Gottesdienst und nicht als erstes oder letztes. Der Check warnt euch, sobald das nicht passt.',[['Logos','https://www.logos.com/grow/how-often-should-you-introduce-new-worship-songs/'],['Worship Team Coach','https://www.worshipteamcoach.com/best-practice-course-part-3-b9k/'],['CRCNA Network','https://network.crcna.org/worship/how-many-too-much']]],
+['Jedes Lied braucht seinen Platz','Zum Eingang einladende, bekannte Loblieder, nach der Predigt ein Lied, das ihren Gedanken aufnimmt, zum Schluss Segen und Sendung. Die Vorschläge richten sich nach der Stelle, die ihr in der Setlist wählt.',[['Kirchenmusik EKBO','https://kirchenmusik-ekbo.de/fileadmin/sites/kirchenmusik-ekbo.de/netblast/Arbeitsmaterialien/Kriterien_der_Liedauswahl_neu.pdf']]],
+['Kirchenjahr und Predigt mitdenken','Der Kopf der Seite nimmt die Farbe des Sonntags an und nennt seinen Namen. Tragt das Predigtthema früh ein und stimmt euch mit dem Pfarrer ab. Wochenspruch, Texte und Wochenlieder stehen bei der Bibelgesellschaft.',[['Die Bibel','https://www.die-bibel.de/']]],
+['Singbar für die Gemeinde','Wählt die Tonart so, dass möglichst viele mitsingen können, und achtet darauf, was eure Begleitung leisten kann. Die Tonart steht einmal beim Lied und lässt sich je Termin ändern.',[['Logos','https://www.logos.com/grow/how-often-should-you-introduce-new-worship-songs/']]],
+['Einsätze festhalten','Gute Planungsprogramme zeigen je Lied, wann und wie oft es lief, und liefern die Zahlen für die CCLI-Meldung. Hier zählt jeder gespeicherte Termin automatisch, sobald sein Datum erreicht ist.',[['Planning Center','https://help.planningcenter.com/en/create-song-reports.html']]]];
+$('#r-l').innerHTML=REGELN.map(([t,x,l])=>`<div class="regel"><h3>${t}</h3><div><p>${x}</p><p class="mut" style="margin-top:6px">Quelle: ${l.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${n}</a>`).join(', ')}</p></div></div>`).join('');
+$('#l-th').innerHTML='<option value="">Alle Themen</option>'+Object.entries(THEMEN).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')+'<option value="-">Ohne Thema</option>';
+document.body.insertAdjacentHTML('beforeend','<datalist id="ton">'+TON.map(t=>`<option value="${t}">`).join('')+'</datalist>');
+fetch('daten.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(x=>{B=x;bau();start();linkPlan();zeig()}).catch(()=>{$('#day').innerHTML='<h1>Die Liederliste lädt gerade nicht</h1><p>Bitte die Seite neu laden.</p>'});
+window.kirchentag=kirchentag;
+}
+</script></body></html>
