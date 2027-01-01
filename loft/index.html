@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Longevity Loft</title>
+<meta name="description" content="Belegung der Longevity Loft und Anfrage · Disponibilité du loft · Availability">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#070912">
+<meta name="robots" content="noindex,nofollow">
+<style>
+@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(intertight.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--bg:#070912;--ink:#f1f5fc;--dim:rgba(241,245,252,.72);--steel:#9fb6cf;--warm:#ffd796;--edge:rgba(255,255,255,.12)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.photo{position:fixed;inset:0;z-index:-1;background:linear-gradient(0deg,#070912 0,rgba(7,9,18,.72) 45%,rgba(7,9,18,.22) 74%,rgba(7,9,18,.68) 100%),url(loft.jpg) 52% 40%/cover no-repeat,radial-gradient(120% 90% at 0 0,#14213a,#070912)}
+.band{padding-inline:max(4vw,16px)}
+.in{max-width:1240px;margin:auto}
+header{padding-block:clamp(22px,4vh,44px) clamp(120px,27vh,300px)}
+header .in{display:flex;justify-content:space-between;gap:20px;align-items:start}
+h1{font:200 clamp(40px,6vw,68px)/1.02 "Inter Tight",Inter,sans-serif;letter-spacing:-.025em;margin:0 0 12px;text-shadow:0 2px 24px rgba(7,9,18,.6)}
+header p{margin:0;max-width:40ch;text-shadow:0 1px 12px rgba(7,9,18,.9)}
+button{font:inherit;font-weight:500;min-height:44px;border-radius:14px;padding:0 16px;cursor:pointer;border:0;color:inherit}
+:focus-visible{outline:2px solid var(--warm);outline-offset:2px}
+.glass{background:rgba(16,22,34,.58);border:1px solid var(--edge);border-radius:24px;-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.nav button,.ways a,.ways button{background:rgba(255,255,255,.1);border:1px solid var(--edge)}
+#lang{display:flex;flex:none;gap:2px;padding:3px;background:rgba(16,22,34,.5);border:1px solid var(--edge);border-radius:999px;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+#lang button{background:none;border-radius:999px;min-width:44px;padding:0 10px;font-size:15px}#lang button[aria-pressed=true]{background:rgba(255,255,255,.18)}
+#done{display:grid;gap:12px;margin-top:18px}#done[hidden]{display:none}#done p{margin:0}
+#text{white-space:pre-wrap;overflow-wrap:anywhere;background:rgba(7,9,18,.45);border:1px solid var(--edge);border-radius:14px;padding:14px;font-size:15px}
+.ways{display:flex;flex-wrap:wrap;gap:10px}.ways a,.ways button{flex:1 1 110px;display:grid;place-items:center;min-height:48px;border-radius:14px;color:inherit;text-decoration:none;font-weight:500;padding:0 12px}.ways a:first-child{background:linear-gradient(135deg,#5a7da3,#2e4a6b)}
+.statisch .srv{display:none}
+.cols{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:20px;padding-bottom:clamp(28px,5vw,64px)}
+.win,.ask{padding:clamp(16px,2.2vw,30px)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.nav button{font-size:22px;width:52px;padding:0}
+.nav button:disabled{opacity:.3;cursor:default}
+.nav b{font:300 20px/1.2 "Inter Tight",Inter,sans-serif;text-align:center}
+#months{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:26px 30px}
+.m h2{font:400 18px/1.3 "Inter Tight",Inter,sans-serif;margin:0 0 8px}
+.g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.g i{font-style:normal;font-size:13px;text-align:center;color:var(--dim);padding-bottom:2px}
+.d{min-height:44px;padding:0;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);font-variant-numeric:tabular-nums}
+.d:hover:not(:disabled){border-color:var(--warm)}
+.d.b{background:linear-gradient(135deg,#4f7196,#2e4a6b);border-color:#7d9cbd;color:#fff;cursor:not-allowed}
+.d.v{background:repeating-linear-gradient(135deg,rgba(90,125,163,.62) 0 5px,rgba(90,125,163,.16) 5px 10px);border-color:rgba(159,182,207,.55)}
+.d.p{background:none;border-color:transparent;color:rgba(241,245,252,.36);cursor:default}
+.d.s,.d.v.s{background:var(--warm);border-color:var(--warm);color:#1c1608;font-weight:600;box-shadow:0 0 18px rgba(255,215,150,.35)}
+.key{display:flex;flex-wrap:wrap;gap:10px 24px;margin:20px 0 0;padding:0;list-style:none;font-size:15px}
+.key li{display:flex;align-items:center;gap:9px}.key .d{width:24px;height:24px;min-height:0;border-radius:7px;flex:none}
+#stand{color:var(--dim);font-size:14px;margin:10px 0 0}
+#warn{background:rgba(255,215,150,.16);border:1px solid rgba(255,215,150,.5);border-radius:14px;padding:12px 14px;margin:0 0 16px}
+.ask h2{font:200 34px/1.1 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+.ask p{margin:0 0 12px}
+#range{font-size:17px;font-weight:500;color:var(--warm);line-height:1.4}
+#how{color:var(--dim);font-size:15px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+label{display:grid;gap:6px;font-size:14px;font-weight:500;align-content:start}
+.w{grid-column:1/-1}
+input,textarea{font:inherit;font-size:16px;font-weight:400;width:100%;min-height:46px;padding:9px 12px;border:1px solid rgba(255,255,255,.22);border-radius:14px;background:rgba(7,9,18,.45);color:var(--ink)}
+input[type=date]{padding-inline:10px 8px}
+textarea{min-height:84px;resize:vertical}form[hidden]{display:none}
+.hp{position:absolute;left:-9999px}
+#send{background:linear-gradient(135deg,#5a7da3,#2e4a6b);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:17px;min-height:52px}#send:hover{filter:brightness(1.12)}#send:disabled{opacity:.55}
+#msg{margin:0;color:var(--warm);font-weight:500}#msg:empty{display:none}
+.fine{color:var(--dim);font-size:13px;margin:0!important}
+@media(max-width:1020px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){header .in{flex-direction:column-reverse}#lang{align-self:flex-end}header{padding-top:14px}.win{padding:14px 12px}.g{gap:4px}form{grid-template-columns:minmax(0,1fr)}.photo{background-position:0 0,56% 0,0 0;background-size:auto,auto 62vh,auto}}
+@media(prefers-reduced-transparency:reduce){.glass{background:#101622;-webkit-backdrop-filter:none;backdrop-filter:none}}
+</style></head><body>
+<div class="photo"></div>
+<header class="band"><div class="in"><div><h1>Longevity Loft</h1><p data-t="lead"></p></div><div id="lang" role="group"><button type="button" lang="de" aria-label="Deutsch">DE</button><button type="button" lang="fr" aria-label="Français">FR</button><button type="button" lang="en" aria-label="English">EN</button></div></div></header>
+<main class="band"><div class="in cols">
+<section class="win glass" data-l="cal">
+<p id="warn" hidden></p>
+<div class="nav"><button id="prev" type="button" data-l="prev">‹</button><b id="span"></b><button id="next" type="button" data-l="next">›</button></div>
+<div id="months"></div>
+<ul class="key"><li><span class="d"></span><span data-t="free"></span></li><li><span class="d v"></span><span data-t="tent"></span></li><li><span class="d b"></span><span data-t="busy"></span></li></ul>
+<p id="stand"></p></section>
+<section class="ask glass"><h2 data-t="askh"></h2><p id="range" aria-live="polite"></p><p id="how"></p>
+<form id="f" novalidate>
+<label><span data-t="from"></span><input id="von" type="date" required></label>
+<label><span data-t="to"></span><input id="bis" type="date" required></label>
+<label><span data-t="name"></span><input id="name" autocomplete="name" maxlength="80" required></label>
+<label><span data-t="people"></span><input id="personen" type="number" inputmode="numeric" min="1" max="20" value="1" required></label>
+<label class="srv"><span data-t="mail"></span><input id="email" type="email" autocomplete="email" maxlength="120" required></label>
+<label class="srv"><span data-t="tel"></span><input id="telefon" type="tel" autocomplete="tel" maxlength="40"></label>
+<label class="w"><span data-t="note"></span><textarea id="nachricht" maxlength="1000"></textarea></label>
+<label class="hp" aria-hidden="true">Website<input id="website" tabindex="-1" autocomplete="off"></label>
+<p id="msg" class="w" role="status"></p>
+<button id="send" class="w"></button>
+<p class="fine w" id="priv"></p>
+</form>
+<div id="done" hidden><p id="text" tabindex="-1"></p><p data-t="pickus"></p><div class="ways"><a id="wa" target="_blank" rel="noopener">WhatsApp</a><a id="ma" data-t="mail"></a><button id="cp" type="button" data-t="copy"></button></div><button id="back" type="button" data-t="back" style="background:none;text-decoration:underline"></button></div></section>
+</div></main>
+<script>window.STATISCH=true</script>
+<script>{
+const T={de:{lead:'Hier siehst du, wann die Loft belegt ist. Wähle deinen Zeitraum und frag an.',free:'Frei',tent:'Vorläufig belegt, Anfrage möglich',busy:'Belegt',askh:'Loft anfragen',how:'Eine Anfrage ist noch keine Zusage. Wir melden uns bei dir per E-Mail.',from:'Anreise',to:'Abreise',name:'Name',people:'Personen',mail:'E-Mail',tel:'Telefon (freiwillig)',note:'Worum geht es? (freiwillig)',send:'Anfrage senden',priv:'Wir nutzen deine Angaben nur, um deine Anfrage zu beantworten, und speichern sie höchstens sechs Monate auf unserem eigenen Server. Die Benachrichtigung an uns läuft über Telegram. Die Seite setzt keine Cookies.',
+cal:'Belegungskalender',prev:'Frühere Monate',next:'Spätere Monate',pick:'Tippe im Kalender auf An- und Abreise.',pick2:'Jetzt die Abreise wählen.',sel:(a,b)=>`${a} bis ${b}`,stand:s=>`Stand: ${s}`,load:'Die Belegung lässt sich gerade nicht laden. Du kannst trotzdem anfragen.',old:'Die Belegung wurde länger nicht aktualisiert. Wir prüfen deinen Zeitraum bei der Anfrage.',
+eDate:'Bitte An- und Abreise wählen. Die Abreise darf nicht vor der Anreise liegen.',eBusy:'In diesem Zeitraum ist die Loft schon belegt. Bitte wähle andere Tage.',eName:'Bitte gib deinen Namen an.',eMail:'Bitte prüfe die E-Mail-Adresse.',ePeople:'Bitte gib 1 bis 20 Personen an.',eMany:'Gerade kommen zu viele Anfragen an. Bitte versuche es später noch einmal.',eSend:'Die Anfrage kam nicht an. Bitte versuche es noch einmal.',ok:'Danke, deine Anfrage ist angekommen. Wir melden uns per E-Mail.',demo:'Vorschau: Hier wird nichts verschickt.',sHow:'Das Formular schreibt die Nachricht für dich. Du schickst sie uns dann per WhatsApp oder E-Mail. Eine Anfrage ist noch keine Zusage.',sSend:'Nachricht erstellen',sPriv:'Deine Angaben bleiben in deinem Browser, bis du die Nachricht selbst abschickst. Diese Seite setzt keine Cookies und liegt bei GitHub.',pickus:'Wähle in der App deinen Kontakt zu uns aus und schick die Nachricht ab.',copy:'Kopieren',copied:'Kopiert',back:'Angaben ändern',msgH:'Anfrage Longevity Loft',msgP:n=>`Personen: ${n}`,msgV:'Hinweis: Der Zeitraum ist vorläufig belegt.'},
+en:{lead:'See when the loft is taken. Choose your dates and send a request.',free:'Free',tent:'Tentatively taken, requests welcome',busy:'Taken',askh:'Request the loft',how:'A request is not a confirmation yet. We will reply by email.',from:'Arrival',to:'Departure',name:'Name',people:'Guests',mail:'Email',tel:'Phone (optional)',note:'What is it for? (optional)',send:'Send request',priv:'We only use your details to answer your request and keep them on our own server for six months at most. We are notified through Telegram. This site sets no cookies.',
+cal:'Availability calendar',prev:'Earlier months',next:'Later months',pick:'Tap your arrival and departure in the calendar.',pick2:'Now choose your departure.',sel:(a,b)=>`${a} to ${b}`,stand:s=>`Updated ${s}`,load:'Availability cannot be loaded right now. You can still send a request.',old:'Availability has not been updated for a while. We will check your dates when you ask.',
+eDate:'Please choose arrival and departure. Departure cannot be before arrival.',eBusy:'The loft is already taken on these dates. Please choose other days.',eName:'Please enter your name.',eMail:'Please check the email address.',ePeople:'Please enter 1 to 20 guests.',eMany:'Too many requests right now. Please try again later.',eSend:'Your request did not arrive. Please try again.',ok:'Thank you, your request has arrived. We will reply by email.',demo:'Preview: nothing is sent from here.',sHow:'The form writes the message for you. You then send it to us by WhatsApp or email. A request is not a confirmation yet.',sSend:'Create message',sPriv:'Your details stay in your browser until you send the message yourself. This site sets no cookies and is hosted by GitHub.',pickus:'Choose our contact in the app and send the message.',copy:'Copy',copied:'Copied',back:'Change details',msgH:'Longevity Loft request',msgP:n=>`Guests: ${n}`,msgV:'Note: these dates are tentatively taken.'},
+fr:{lead:'Voyez quand le loft est occupé. Choisissez vos dates et envoyez une demande.',free:'Libre',tent:'Occupé sous réserve, demande possible',busy:'Occupé',askh:'Demander le loft',how:'Une demande n’est pas encore une confirmation. Nous vous répondrons par e-mail.',from:'Arrivée',to:'Départ',name:'Nom',people:'Personnes',mail:'E-mail',tel:'Téléphone (facultatif)',note:'De quoi s’agit-il ? (facultatif)',send:'Envoyer la demande',priv:'Nous utilisons vos données uniquement pour répondre à votre demande et les conservons six mois au maximum sur notre propre serveur. Nous sommes avertis par Telegram. Ce site n’utilise pas de cookies.',
+cal:'Calendrier d’occupation',prev:'Mois précédents',next:'Mois suivants',pick:'Touchez l’arrivée puis le départ dans le calendrier.',pick2:'Choisissez maintenant le départ.',sel:(a,b)=>`Du ${a} au ${b}`,stand:s=>`Mis à jour le ${s}`,load:'L’occupation ne peut pas être chargée pour le moment. Vous pouvez tout de même envoyer une demande.',old:'L’occupation n’a pas été mise à jour depuis un moment. Nous vérifierons vos dates lors de la demande.',
+eDate:'Veuillez choisir l’arrivée et le départ. Le départ ne peut pas précéder l’arrivée.',eBusy:'Le loft est déjà occupé à ces dates. Veuillez choisir d’autres jours.',eName:'Veuillez indiquer votre nom.',eMail:'Veuillez vérifier l’adresse e-mail.',ePeople:'Veuillez indiquer de 1 à 20 personnes.',eMany:'Trop de demandes pour le moment. Veuillez réessayer plus tard.',eSend:'Votre demande n’est pas arrivée. Veuillez réessayer.',ok:'Merci, votre demande est bien arrivée. Nous vous répondrons par e-mail.',demo:'Aperçu : rien n’est envoyé.',sHow:'Le formulaire rédige le message pour vous. Vous nous l’envoyez ensuite par WhatsApp ou par e-mail. Une demande n’est pas encore une confirmation.',sSend:'Créer le message',sPriv:'Vos données restent dans votre navigateur jusqu’à ce que vous envoyiez vous-même le message. Ce site n’utilise pas de cookies et est hébergé par GitHub.',pickus:'Choisissez notre contact dans l’application et envoyez le message.',copy:'Copier',copied:'Copié',back:'Modifier',msgH:'Demande Longevity Loft',msgP:n=>`Personnes : ${n}`,msgV:'Remarque : ces dates sont occupées sous réserve.'}};
+const $=i=>document.getElementById(i),p2=n=>String(n).padStart(2,'0'),iso=(y,m,d)=>`${y}-${p2(m+1)}-${p2(d)}`,now=new Date(),today=iso(now.getFullYear(),now.getMonth(),now.getDate()),noon=s=>new Date(s+'T12:00:00');
+const ST=!!window.STATISCH,mem={get(){try{return localStorage.getItem('loft-sprache')}catch{}},set(v){try{localStorage.setItem('loft-sprache',v)}catch{}}};
+let L=[new URLSearchParams(location.search).get('lang'),mem.get(),...(navigator.languages||[]).map(x=>x.slice(0,2))].find(x=>T[x])||'de',off=now.getDate()>27?1:0,data=null,state='wait',half=false;
+const N=()=>innerWidth<680?1:innerWidth>1020?4:2,MAX=12;
+const er1=x=>L==='fr'?x.replace(/(^|\s)1 (?=\p{L})/u,'$11er '):x,loc=()=>({de:'de-DE',en:'en-GB',fr:'fr-FR'})[L],fmt=(s,o={weekday:'short',day:'numeric',month:'long',year:'numeric'})=>er1(noon(s).toLocaleDateString(loc(),o));
+const at=s=>{let r='';for(const z of data?.zeiten||[])if(z.von<=s&&s<=z.bis){if(z.art==='belegt')return'b';r='v'}return r};
+const clash=(a,b)=>(data?.zeiten||[]).some(z=>z.art==='belegt'&&z.von<=b&&a<=z.bis);
+const say=k=>{$('msg').textContent=k?T[L][k]:''};
+function draw(){const t=T[L],n=N(),a=$('von').value,b=$('bis').value;off=Math.max(0,Math.min(off,MAX-n));
+document.documentElement.lang=L;document.querySelectorAll('#lang button').forEach(b=>b.ariaPressed=b.lang===L);$('how').textContent=ST?t.sHow:t.how;$('send').textContent=ST?t.sSend:t.send;$('priv').textContent=ST?t.sPriv:t.priv;if(!$('done').hidden)compose();
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);document.querySelectorAll('[data-l]').forEach(e=>e.ariaLabel=t[e.dataset.l]);
+const box=$('months'),foc=document.activeElement?.dataset?.d;box.replaceChildren();const names=[];
+for(let k=0;k<n;k++){const f=new Date(now.getFullYear(),now.getMonth()+off+k,1),y=f.getFullYear(),m=f.getMonth(),el=document.createElement('div'),h=document.createElement('h2'),g=document.createElement('div');
+el.className='m';g.className='g';h.textContent=f.toLocaleDateString(loc(),{month:'long',year:'numeric'});names.push(h.textContent);
+for(let i=0;i<7;i++){const w=document.createElement('i');w.textContent=new Date(2024,0,1+i).toLocaleDateString(loc(),{weekday:'short'}).slice(0,2);g.append(w)}
+for(let d=1;d<=new Date(y,m+1,0).getDate();d++){const s=iso(y,m,d),c=at(s),e=document.createElement('button');e.type='button';e.textContent=d;e.dataset.d=s;
+if(d===1)e.style.gridColumnStart=(f.getDay()+6)%7+1;
+const past=s<today,sel=a&&(s===a||(b&&a<=s&&s<=b));e.className='d '+(past?'p':c)+(sel&&!past?' s':'');e.disabled=past||c==='b';
+e.ariaLabel=fmt(s)+(past?'':', '+(c==='b'?t.busy:c==='v'?t.tent:data?t.free:''));e.ariaPressed=!!sel;g.append(e)}
+el.append(h,g);box.append(el)}
+if(foc)box.querySelector(`[data-d="${foc}"]`)?.focus();
+$('span').textContent=n>1?names[0]+' – '+names[n-1]:'';$('prev').disabled=off<=0;$('next').disabled=off>=MAX-n;
+$('range').textContent=a&&b&&!half?t.sel(fmt(a),fmt(b)):half?t.pick2:t.pick;
+$('stand').textContent=data?t.stand(er1(new Date(data.stand).toLocaleString(loc(),{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}))):'';
+const w=state==='err'?t.load:data&&Date.now()-new Date(data.stand)>(ST?3:1)*864e5?t.old:'';$('warn').textContent=w;$('warn').hidden=!w}
+$('months').addEventListener('click',e=>{const s=e.target.dataset.d;if(!s||e.target.disabled)return;const a=$('von').value;say('');
+if(half&&s>=a){if(clash(a,s)){say('eBusy');$('range').textContent=T[L].eBusy;return}$('bis').value=s;half=false}else{$('von').value=s;$('bis').value='';half=true}draw()});
+$('prev').onclick=()=>{off-=N();draw()};$('next').onclick=()=>{off+=N();draw()};
+$('lang').onclick=e=>{const l=e.target.lang;if(!T[l])return;L=l;mem.set(l);say('');draw()};
+if(ST)document.body.classList.add('statisch');
+function compose(){const t=T[L],a=$('von').value,b=$('bis').value,v=(data?.zeiten||[]).some(z=>z.von<=b&&a<=z.bis);
+const x=[t.msgH,t.sel(fmt(a),fmt(b)),`${t.name}: ${$('name').value.trim()}`,t.msgP($('personen').value),v?t.msgV:'',$('nachricht').value.trim()].filter(Boolean).join('\n');
+$('text').textContent=x;$('wa').href='https://wa.me/?text='+encodeURIComponent(x);$('ma').href=`mailto:?subject=${encodeURIComponent(t.msgH)}&body=${encodeURIComponent(x.replace(/\n/g,'\r\n'))}`}
+$('back').onclick=()=>{$('done').hidden=true;$('f').hidden=false;$('name').focus()};
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('text').textContent);$('cp').textContent=T[L].copied}catch{getSelection().selectAllChildren($('text'))}};
+for(const i of['von','bis']){$(i).min=today;$(i).addEventListener('change',()=>{half=!!$('von').value&&!$('bis').value;draw()})}
+let last=N();addEventListener('resize',()=>{if(N()!==last){last=N();draw()}});
+$('f').addEventListener('submit',async e=>{e.preventDefault();const v=Object.fromEntries(['von','bis','name','email','telefon','nachricht','website'].map(i=>[i,$(i).value.trim()]));v.personen=+$('personen').value;v.sprache=L;
+const bad=(k,i)=>{say(k);$(i).focus()};
+if(!v.von||!v.bis||v.bis<v.von||v.von<today)return bad('eDate','von');if(clash(v.von,v.bis))return bad('eBusy','von');if(!v.name)return bad('eName','name');if(!(v.personen>=1&&v.personen<=20))return bad('ePeople','personen');if(!ST&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email))return bad('eMail','email');
+if(ST){say('');compose();$('cp').textContent=T[L].copy;$('f').hidden=true;$('done').hidden=false;$('text').focus();return}
+if(window.DEMO)return say('demo');
+$('send').disabled=true;say('');try{const r=await fetch('api/anfrage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(v)});
+if(r.ok){$('f').reset();half=false;draw();say('ok')}else{say(r.status===429?'eMany':r.status===409?'eBusy':'eSend');if(r.status===409)load()}}catch{say('eSend')}$('send').disabled=false});
+async function load(){try{const r=window.DEMO?{ok:true,json:()=>window.DEMO}:await fetch(ST?'belegung.json':'api/belegung',{cache:'no-store'});if(!r.ok)throw 0;data=await r.json();state='ok'}catch{state='err'}draw()}
+draw();load();if(!window.DEMO)setInterval(load,3e5)
+}</script></body></html>
